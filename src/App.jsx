@@ -11,6 +11,7 @@ import ComparadorSimilitud from './pages/ComparadorSimilitud.jsx'
 import ReportarCaso from './pages/ReportarCaso.jsx'
 import Casos from './pages/Casos.jsx'
 import GestionarUsuarios from './pages/GestionarUsuarios.jsx'
+import GuiaEstilo from './pages/GuiaEstilo.jsx'
 import './App.css'
 
 // Página de inicio: con sesión va al panel; sin sesión, a entrar o registrarse
@@ -89,6 +90,7 @@ function App() {
               </RutaProtegida>
             }
           />
+          <Route path="/guia-estilo" element={<GuiaEstilo />} />
           <Route path="*" element={<Inicio />} />
         </Route>
       </Routes>

@@ -54,7 +54,8 @@ function Layout() {
       </main>
 
       <footer className="pie">
-        REGISTRA-IP · Diseño de Interfaces de Usuario · UPIICSA IPN
+        REGISTRA-IP · Diseño de Interfaces de Usuario · UPIICSA IPN ·{' '}
+        <NavLink to="/guia-estilo">Guía de estilo</NavLink>
       </footer>
     </div>
   )
