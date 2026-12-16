@@ -1,7 +1,8 @@
 import { PASOS } from '../../utils/obras.js'
 
 // Barra de progreso: un círculo por paso, unidos por una línea
-function BarraProgreso({ pasoActual }) {
+// terminado = true cuando la obra ya se registró (todos los pasos completos)
+function BarraProgreso({ pasoActual, terminado = false }) {
   return (
     <nav aria-label="Progreso del registro">
       <p className="progreso__texto">
@@ -11,7 +12,11 @@ function BarraProgreso({ pasoActual }) {
         {PASOS.map((nombre, i) => {
           const numero = i + 1
           const estado =
-            numero < pasoActual ? 'completo' : numero === pasoActual ? 'actual' : 'pendiente'
+            numero < pasoActual || terminado
+              ? 'completo'
+              : numero === pasoActual
+                ? 'actual'
+                : 'pendiente'
           return (
             <li
               key={nombre}

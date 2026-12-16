@@ -1,4 +1,6 @@
 // Datos compartidos del registro de obras
+export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000'
+
 export const PREFIJO_FOLIO = 'OBRA-2221' // últimos 4 dígitos de la boleta 2026602221
 
 export const CATEGORIAS = ['Diseño', 'Fotografía', 'Literatura', 'Audiovisual', 'Música', 'Otra']
@@ -22,6 +24,29 @@ export function pendientesDelPaso(paso, datos) {
     if (!datos.categoria) pendientes.push('Selecciona una categoría.')
   }
   return pendientes
+}
+
+// Envía la obra al backend (POST /obras) con FormData, incluyendo el archivo
+export async function registrarObra(datos, autor) {
+  const formData = new FormData()
+  formData.append('archivo', datos.archivo)
+  formData.append('folio', PREFIJO_FOLIO) // el servidor agrega el consecutivo -###
+  formData.append('titulo', datos.titulo.trim())
+  formData.append('categoria', datos.categoria)
+  formData.append('descripcion', datos.descripcion.trim())
+  formData.append('autor', autor)
+
+  const respuesta = await fetch(`${API_URL}/obras`, { method: 'POST', body: formData })
+  const cuerpo = await respuesta.json()
+  if (!respuesta.ok) throw new Error(cuerpo.errores?.join(' ') ?? 'No se pudo registrar la obra.')
+  return cuerpo
+}
+
+// GET /obras
+export async function obtenerObras() {
+  const respuesta = await fetch(`${API_URL}/obras`)
+  if (!respuesta.ok) throw new Error('No se pudo obtener la lista de obras.')
+  return respuesta.json()
 }
 
 export function formatearTamano(bytes) {

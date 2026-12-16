@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { obtenerSesion, cerrarSesion } from '../utils/sesion.js'
+import ListaObras from '../components/ListaObras.jsx'
 
 // Muestras de la paleta (sirven también como evidencia para la captura)
 const PALETA = [
@@ -37,6 +38,8 @@ function Dashboard() {
           </button>
         </div>
       </div>
+
+      <ListaObras autor={usuario.nombre} />
 
       <div className="tarjeta tarjeta--ancha">
         <h2>Paleta del sistema</h2>
