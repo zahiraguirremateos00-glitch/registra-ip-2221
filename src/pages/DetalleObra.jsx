@@ -44,7 +44,12 @@ function DetalleObra() {
           <h2 id="titulo-detalle">{obra.titulo}</h2>
           <span className="etiqueta">{obra.categoria}</span>
         </div>
-        <BotonCertificado obra={obra} />
+        <div className="detalle__acciones">
+          <Link className="boton boton--secundario" to={`/obras/${obra.folio}/similares`}>
+            Comparar similitud
+          </Link>
+          <BotonCertificado obra={obra} />
+        </div>
       </div>
 
       <DatosObra obra={obra} />

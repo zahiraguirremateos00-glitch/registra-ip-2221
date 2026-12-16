@@ -55,6 +55,9 @@ function ModalObra({ obra, onCerrar }) {
             <Link className="boton boton--secundario" to={`/obras/${obra.folio}`}>
               Abrir en página
             </Link>
+            <Link className="boton boton--secundario" to={`/obras/${obra.folio}/similares`}>
+              Comparar similitud
+            </Link>
             <BotonCertificado obra={obra} />
           </div>
         </div>

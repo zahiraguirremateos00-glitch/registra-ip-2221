@@ -58,6 +58,14 @@ export async function obtenerObra(folio) {
   return respuesta.json()
 }
 
+// GET /obras/:folio/similares -> { obra, similares: [{ obra, porcentaje, palabrasComunes, totalPalabrasUnicas }] }
+export async function obtenerSimilares(folio) {
+  const respuesta = await fetch(`${API_URL}/obras/${encodeURIComponent(folio)}/similares`)
+  if (respuesta.status === 404) return null
+  if (!respuesta.ok) throw new Error('No se pudo comparar la obra.')
+  return respuesta.json()
+}
+
 export function formatearFecha(iso) {
   return new Date(iso).toLocaleDateString('es-MX', {
     day: 'numeric',

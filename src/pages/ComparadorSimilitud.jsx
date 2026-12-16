@@ -1,0 +1,101 @@
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import Cargando from '../components/galeria/Cargando.jsx'
+import TarjetaComparacion from '../components/similitud/TarjetaComparacion.jsx'
+import { obtenerSimilares } from '../utils/obras.js'
+
+// Comparador: la obra original lado a lado con cada una de sus 3 coincidencias
+function ComparadorSimilitud() {
+  const { folio } = useParams()
+  const [datos, setDatos] = useState(undefined) // undefined = cargando, null = no existe
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let activo = true
+    obtenerSimilares(folio)
+      .then((d) => activo && setDatos(d))
+      .catch(() => activo && setError('No se pudo conectar con el servidor (puerto 4000).'))
+    return () => {
+      activo = false
+    }
+  }, [folio])
+
+  if (error) return <p className="tarjeta errores">{error}</p>
+  if (datos === undefined) return <Cargando tarjetas={2} />
+  if (datos === null) {
+    return (
+      <section className="tarjeta">
+        <h2>Obra no encontrada</h2>
+        <Link to="/galeria">Volver a la galería</Link>
+      </section>
+    )
+  }
+
+  const { obra, similares } = datos
+
+  return (
+    <section className="comparador" aria-labelledby="titulo-comparador">
+      <div className="tarjeta tarjeta--ancha">
+        <p className="detalle__migas">
+          <Link to="/galeria">Galería</Link> / <Link to={`/obras/${obra.folio}`}>{obra.folio}</Link> /
+          Similitud
+        </p>
+        <h2 id="titulo-comparador">Comparador de similitud</h2>
+        <p>
+          Posibles coincidencias de <strong>"{obra.titulo}"</strong> ({obra.folio}) con el resto de
+          las obras registradas.
+        </p>
+        <p className="texto-suave">
+          Simulación educativa: el porcentaje compara las palabras clave del título y la
+          descripción, no el contenido del archivo.
+        </p>
+      </div>
+
+      {similares.length === 0 && <p className="tarjeta">No hay otras obras con qué comparar.</p>}
+
+      {similares.map((s, i) => (
+        <article className="tarjeta tarjeta--ancha comparacion" key={s.obra.folio}>
+          <h3 className="comparacion__titulo">
+            Coincidencia {i + 1} de {similares.length}
+          </h3>
+
+          <div className="comparacion__lado-a-lado">
+            <TarjetaComparacion obra={obra} rol="Obra original" />
+
+            <div className="comparacion__resultado">
+              <p className="comparacion__porcentaje">{s.porcentaje}%</p>
+              <div
+                className="barra"
+                role="meter"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={s.porcentaje}
+                aria-label="Porcentaje de similitud"
+              >
+                <div className="barra__relleno" style={{ width: `${s.porcentaje}%` }} />
+              </div>
+              <p className="texto-suave">
+                {s.palabrasComunes.length} de {s.totalPalabrasUnicas} palabras clave en común
+              </p>
+            </div>
+
+            <TarjetaComparacion obra={s.obra} rol="Posible coincidencia" />
+          </div>
+
+          {s.palabrasComunes.length > 0 && (
+            <p className="comparacion__palabras">
+              <span className="texto-suave">Palabras en común: </span>
+              {s.palabrasComunes.map((p) => (
+                <span className="palabra" key={p}>
+                  {p}
+                </span>
+              ))}
+            </p>
+          )}
+        </article>
+      ))}
+    </section>
+  )
+}
+
+export default ComparadorSimilitud
