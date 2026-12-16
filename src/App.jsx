@@ -9,6 +9,7 @@ import Galeria from './pages/Galeria.jsx'
 import ComparadorSimilitud from './pages/ComparadorSimilitud.jsx'
 import ReportarCaso from './pages/ReportarCaso.jsx'
 import Casos from './pages/Casos.jsx'
+import GestionarUsuarios from './pages/GestionarUsuarios.jsx'
 import './App.css'
 
 function App() {
@@ -71,6 +72,14 @@ function App() {
             element={
               <RutaProtegida>
                 <Galeria />
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/usuarios"
+            element={
+              <RutaProtegida permiso="gestionarUsuarios">
+                <GestionarUsuarios />
               </RutaProtegida>
             }
           />

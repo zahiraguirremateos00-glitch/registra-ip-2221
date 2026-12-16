@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { guardarSesion } from '../utils/sesion.js'
+import { iniciarSesion, USUARIOS_DE_PRUEBA } from '../utils/usuarios.js'
 
 const TIPOS_CREADOR = ['Diseñador', 'Fotógrafo', 'Escritor', 'Cineasta']
 
@@ -31,10 +32,25 @@ function Registro() {
   const navigate = useNavigate()
   const [datos, setDatos] = useState({ nombre: '', correo: '', tipoCreador: '' })
   const [errores, setErrores] = useState({})
+  const [enviando, setEnviando] = useState(false)
 
   const manejarCambio = (e) => {
     const { name, value } = e.target
     setDatos({ ...datos, [name]: value })
+  }
+
+  // El backend regresa el usuario con su rol; la sesión (con el rol) se guarda en localStorage
+  const entrar = async (datosUsuario) => {
+    setEnviando(true)
+    try {
+      const usuario = await iniciarSesion(datosUsuario)
+      guardarSesion(usuario) // clave registraIpUsuario: { nombre, correo, tipoCreador, rol }
+      navigate('/dashboard')
+    } catch {
+      setErrores({ servidor: 'No se pudo iniciar sesión: revisa que el servidor esté corriendo (puerto 4000).' })
+    } finally {
+      setEnviando(false)
+    }
   }
 
   const manejarEnvio = (e) => {
@@ -44,14 +60,11 @@ function Registro() {
 
     if (Object.keys(nuevosErrores).length > 0) return
 
-    const usuario = {
+    entrar({
       nombre: datos.nombre.trim(),
       correo: datos.correo.trim().toLowerCase(),
       tipoCreador: datos.tipoCreador,
-      fechaRegistro: new Date().toISOString(),
-    }
-    guardarSesion(usuario) // se guarda con la clave registraIpUsuario
-    navigate('/dashboard')
+    })
   }
 
   const listaErrores = Object.values(errores)
@@ -131,8 +144,30 @@ function Registro() {
           )}
         </div>
 
-        <button type="submit" className="boton">Registrarme</button>
+        <button type="submit" className="boton" disabled={enviando}>
+          {enviando ? 'Entrando…' : 'Registrarme / Entrar'}
+        </button>
       </form>
+
+      <div className="usuarios-prueba">
+        <h3>Usuarios de prueba</h3>
+        <p className="texto-suave">Entra con un rol distinto para probar los permisos.</p>
+        <ul>
+          {USUARIOS_DE_PRUEBA.map((u) => (
+            <li key={u.correo}>
+              <button
+                type="button"
+                className="boton boton--secundario usuarios-prueba__boton"
+                onClick={() => entrar(u)}
+                disabled={enviando}
+              >
+                <span>{u.nombre}</span>
+                <span className={`rol rol--${u.rol.toLowerCase()}`}>{u.rol}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

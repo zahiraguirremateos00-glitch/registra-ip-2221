@@ -5,6 +5,8 @@ import ModalObra from '../components/galeria/ModalObra.jsx'
 import TarjetaObra from '../components/galeria/TarjetaObra.jsx'
 import { obtenerObras } from '../utils/obras.js'
 import { filtrarObras, ORDEN_RECIENTES } from '../utils/galeria.js'
+import { obtenerSesion } from '../utils/sesion.js'
+import { puede } from '../utils/roles.js'
 
 const FILTROS_INICIALES = { texto: '', categoria: '', orden: ORDEN_RECIENTES }
 
@@ -15,15 +17,19 @@ function Galeria() {
   const [filtros, setFiltros] = useState(FILTROS_INICIALES)
   const [seleccionada, setSeleccionada] = useState(null) // obra abierta en el modal
 
+  // Rol Creador: solo ve sus propias obras. Moderador y Administrador ven todas.
+  const usuario = obtenerSesion()
+  const verTodas = puede(usuario, 'verTodasLasObras')
+
   useEffect(() => {
     let activo = true
     obtenerObras()
-      .then((datos) => activo && setObras(datos))
+      .then((datos) => activo && setObras(verTodas ? datos : datos.filter((o) => o.autor === usuario?.nombre)))
       .catch(() => activo && setError('No se pudo conectar con el servidor (puerto 4000).'))
     return () => {
       activo = false
     }
-  }, [])
+  }, [verTodas, usuario?.nombre])
 
   // Se recalcula al escribir, cambiar de categoría o de orden
   const visibles = useMemo(() => (obras ? filtrarObras(obras, filtros) : []), [obras, filtros])
@@ -35,8 +41,12 @@ function Galeria() {
   return (
     <section className="galeria" aria-labelledby="titulo-galeria" aria-busy={obras === null && !error}>
       <div className="galeria__encabezado">
-        <h2 id="titulo-galeria">Galería de obras</h2>
-        <p className="texto-suave">Obras registradas en REGISTRA-IP con folio OBRA-2221-###.</p>
+        <h2 id="titulo-galeria">{verTodas ? 'Galería de obras' : 'Mis obras'}</h2>
+        <p className="texto-suave">
+          {verTodas
+            ? `Todas las obras registradas en REGISTRA-IP (vista de ${usuario.rol}).`
+            : 'Como Creador ves y gestionas solo tus propias obras.'}
+        </p>
       </div>
 
       <FiltrosGaleria filtros={filtros} onCambiar={cambiar} onLimpiar={limpiar} hayFiltros={hayFiltros} />
