@@ -27,6 +27,14 @@ REGISTRA-IP — Registro y verificación de autoría. Proyecto de la materia Dis
 - **Backend:** `PATCH /casos/:folio/estado` valida el header `x-rol` y responde **403** si no es Moderador o Administrador.
 - **Notificaciones** (`CentroNotificaciones.jsx` en el panel): se generan solas por similitud mayor a 70 % y por cambios de estado de casos de tus obras; se consultan cada 10 s (`setInterval` + `fetch` a `GET /notificaciones`), se pueden marcar como leídas y la campana muestra cuántas faltan por leer.
 
+**Práctica 9:** Evaluación heurística (10 heurísticas de Nielsen) y prueba de usabilidad. Correcciones aplicadas, una por commit:
+- **H5 Prevención de errores:** al arrastrar un caso, las columnas no permitidas se bloquean y se resalta el siguiente paso válido.
+- **H9 Recuperarse de errores:** mensajes de conexión en lenguaje simple con botón Reintentar (`ErrorConexion.jsx`).
+- **H3 Control y libertad:** "Cerrar sesión" siempre visible en el encabezado.
+- **H4 Consistencia:** "Entra o regístrate"; con sesión iniciada la página lo reconoce y la página de inicio lleva al panel.
+- **H8 Diseño minimalista:** la paleta salió del Panel a `/guia-estilo`.
+- **H10 Ayuda:** página `/ayuda` con preguntas frecuentes.
+
 ### Cómo correr todo
 1. Backend (en la carpeta `registra-ip-server`): `npm install` y `npm run dev` → http://localhost:4000
 2. Frontend (esta carpeta): `npm install` y `npm run dev` → http://localhost:5173
