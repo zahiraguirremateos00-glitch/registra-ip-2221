@@ -1219,6 +1219,181 @@ a.boton {
   font-size: var(--texto-sm);
 }
 
+/* =================== CASOS DE PLAGIO (Práctica 7) =================== */
+.insignia {
+  display: inline-block;
+  padding: 2px var(--esp-2);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.insignia--baja {
+  color: var(--sim-baja);
+  background: var(--sim-baja-fondo);
+}
+
+.insignia--media {
+  color: var(--sim-media-texto);
+  background: var(--sim-media-fondo);
+}
+
+.insignia--alta {
+  color: var(--sim-alta);
+  background: var(--sim-alta-fondo);
+}
+
+.reporte {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.reporte h2 {
+  margin: 0;
+  color: var(--color-primario);
+}
+
+.reporte p {
+  margin: 0;
+}
+
+.casos {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.casos h2 {
+  margin: 0 0 var(--esp-1);
+  color: var(--color-primario);
+}
+
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-4);
+  align-items: start;
+}
+
+.columna {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-top: 6px solid var(--color-texto-suave);
+  border-radius: var(--radio);
+  padding: var(--esp-4);
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.columna--reportado {
+  border-top-color: var(--sim-alta);
+}
+
+.columna--revision {
+  border-top-color: var(--sim-media);
+}
+
+.columna--resuelto {
+  border-top-color: var(--sim-baja);
+}
+
+.columna__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.columna__encabezado h3 {
+  margin: 0;
+  font-size: var(--texto-lg);
+}
+
+.columna__cuenta {
+  min-width: 28px;
+  padding: 2px var(--esp-2);
+  border-radius: 999px;
+  background: var(--color-primario-claro);
+  text-align: center;
+  font-weight: 700;
+}
+
+.columna__descripcion {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.columna__lista {
+  list-style: none;
+  margin: 0;
+  padding: var(--esp-1) 0;
+  display: grid;
+  gap: var(--esp-3);
+  min-height: 120px;
+  border-radius: var(--radio);
+  transition: background 0.15s;
+}
+
+.columna__vacia {
+  padding: var(--esp-6) var(--esp-2);
+  text-align: center;
+  color: var(--color-texto-suave);
+  border: 2px dashed var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.caso {
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: var(--esp-3) var(--esp-4);
+}
+
+.caso__contenido {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.caso__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.caso__folio {
+  font-weight: 800;
+  color: var(--color-primario);
+}
+
+.caso__obras {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px var(--esp-2);
+  font-size: var(--texto-sm);
+}
+
+.caso__obras dt {
+  font-weight: 700;
+}
+
+.caso__obras dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.caso__tiempo,
+.caso__fecha {
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+.caso__fecha {
+  color: var(--color-texto-suave);
+}
+
 /* =================== RESPONSIVO (< 600px) =================== */
 @media (max-width: 599px) {
   .encabezado__contenido {
@@ -1266,6 +1441,10 @@ a.boton {
   }
 
   .comparacion__lado-a-lado {
+    grid-template-columns: 1fr;
+  }
+
+  .tablero {
     grid-template-columns: 1fr;
   }
 

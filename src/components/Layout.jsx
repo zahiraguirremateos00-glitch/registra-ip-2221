@@ -13,6 +13,9 @@ function Layout() {
             <NavLink to="/registro">Registro</NavLink>
             <NavLink to="/dashboard">Panel</NavLink>
             <NavLink to="/galeria">Galería</NavLink>
+            <NavLink to="/casos" end>
+              Casos
+            </NavLink>
             <NavLink to="/registrar-obra">Registrar obra</NavLink>
           </nav>
         </div>
