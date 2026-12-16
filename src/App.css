@@ -1334,6 +1334,34 @@ a.boton {
   transition: background 0.15s;
 }
 
+.columna__lista--encima {
+  background: var(--color-primario-claro);
+  outline: 2px dashed var(--color-primario);
+}
+
+.caso {
+  cursor: grab;
+}
+
+.caso:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.caso--arrastrando {
+  cursor: grabbing;
+  box-shadow: 0 12px 28px rgba(96, 34, 33, 0.3);
+}
+
+.aviso-ok {
+  color: var(--color-exito);
+  background: var(--sim-baja-fondo);
+  border-left: 4px solid var(--color-exito);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio);
+  margin: 0;
+}
+
 .columna__vacia {
   padding: var(--esp-6) var(--esp-2);
   text-align: center;

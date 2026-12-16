@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
+import { DragDropContext, Draggable, Droppable } from '@hello-pangea/dnd'
 import Cargando from '../components/galeria/Cargando.jsx'
 import TarjetaCaso from '../components/casos/TarjetaCaso.jsx'
-import { ESTADOS, obtenerCasos } from '../utils/casos.js'
+import { cambiarEstado, ESTADOS, obtenerCasos } from '../utils/casos.js'
 import { obtenerObras } from '../utils/obras.js'
 
 const DESCRIPCION = {
@@ -10,11 +11,14 @@ const DESCRIPCION = {
   Resuelto: 'Casos con dictamen final.',
 }
 
-// Tablero de casos de plagio: una columna por estado
+const claseColumna = (estado) => (estado === 'En revisión' ? 'revision' : estado.toLowerCase())
+
+// Tablero de casos de plagio: una columna por estado, tarjetas arrastrables
 function Casos() {
   const [casos, setCasos] = useState(null)
   const [titulos, setTitulos] = useState({})
   const [error, setError] = useState('')
+  const [aviso, setAviso] = useState(null) // { tipo: 'ok' | 'error', texto }
   const [ahora, setAhora] = useState(() => Date.now())
 
   useEffect(() => {
@@ -42,40 +46,96 @@ function Casos() {
     [casos],
   )
 
+  // Al soltar una tarjeta en otra columna: se mueve de inmediato y se envía el PATCH.
+  // Si el servidor rechaza el cambio, la tarjeta regresa a su columna original.
+  const alSoltar = async ({ draggableId: folio, source, destination }) => {
+    if (!destination || destination.droppableId === source.droppableId) return
+    const nuevoEstado = destination.droppableId
+    const anterior = casos.find((c) => c.folio === folio)
+
+    setCasos((cs) =>
+      cs.map((c) =>
+        c.folio === folio ? { ...c, estado: nuevoEstado, fechaEstado: new Date().toISOString() } : c,
+      ),
+    )
+    try {
+      const actualizado = await cambiarEstado(folio, nuevoEstado)
+      setCasos((cs) => cs.map((c) => (c.folio === folio ? actualizado : c)))
+      setAviso({ tipo: 'ok', texto: `${folio} pasó a "${nuevoEstado}".` })
+    } catch (err) {
+      setCasos((cs) => cs.map((c) => (c.folio === folio ? anterior : c)))
+      setAviso({ tipo: 'error', texto: `${folio}: ${err.message}` })
+    }
+  }
+
   return (
     <section className="casos" aria-labelledby="titulo-casos">
       <div className="galeria__encabezado">
         <h2 id="titulo-casos">Expedientes de casos de plagio</h2>
-        <p className="texto-suave">Folios CASO-2221-###. Flujo: Reportado → En revisión → Resuelto.</p>
+        <p className="texto-suave">
+          Folios CASO-2221-###. Flujo: Reportado → En revisión → Resuelto. Arrastra una tarjeta
+          a otra columna para cambiar su estado (con teclado: espacio para tomarla, flechas para
+          moverla y espacio para soltarla).
+        </p>
+      </div>
+
+      <div aria-live="polite">
+        {aviso && (
+          <p className={aviso.tipo === 'error' ? 'errores' : 'aviso-ok'}>{aviso.texto}</p>
+        )}
       </div>
 
       {error && <p className="errores">{error}</p>}
       {!error && casos === null && <Cargando tarjetas={3} />}
 
       {casos && (
-        <div className="tablero">
-          {ESTADOS.map((estado) => (
-            <section
-              key={estado}
-              className={`columna columna--${estado === 'En revisión' ? 'revision' : estado.toLowerCase()}`}
-              aria-labelledby={`col-${estado}`}
-            >
-              <header className="columna__encabezado">
-                <h3 id={`col-${estado}`}>{estado}</h3>
-                <span className="columna__cuenta">{porEstado[estado].length}</span>
-              </header>
-              <p className="columna__descripcion">{DESCRIPCION[estado]}</p>
-              <ul className="columna__lista">
-                {porEstado[estado].map((caso) => (
-                  <li key={caso.folio} className="caso">
-                    <TarjetaCaso caso={caso} titulos={titulos} ahora={ahora} />
-                  </li>
-                ))}
-                {porEstado[estado].length === 0 && <li className="columna__vacia">Sin casos</li>}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <DragDropContext onDragEnd={alSoltar}>
+          <div className="tablero">
+            {ESTADOS.map((estado) => (
+              <section
+                key={estado}
+                className={`columna columna--${claseColumna(estado)}`}
+                aria-labelledby={`col-${claseColumna(estado)}`}
+              >
+                <header className="columna__encabezado">
+                  <h3 id={`col-${claseColumna(estado)}`}>{estado}</h3>
+                  <span className="columna__cuenta">{porEstado[estado].length}</span>
+                </header>
+                <p className="columna__descripcion">{DESCRIPCION[estado]}</p>
+
+                <Droppable droppableId={estado}>
+                  {(drop, estadoDrop) => (
+                    <ul
+                      ref={drop.innerRef}
+                      {...drop.droppableProps}
+                      className={`columna__lista ${estadoDrop.isDraggingOver ? 'columna__lista--encima' : ''}`}
+                    >
+                      {porEstado[estado].map((caso, i) => (
+                        <Draggable key={caso.folio} draggableId={caso.folio} index={i}>
+                          {(drag, estadoDrag) => (
+                            <li
+                              ref={drag.innerRef}
+                              {...drag.draggableProps}
+                              {...drag.dragHandleProps}
+                              className={`caso ${estadoDrag.isDragging ? 'caso--arrastrando' : ''}`}
+                              aria-label={`Caso ${caso.folio}, estado ${caso.estado}`}
+                            >
+                              <TarjetaCaso caso={caso} titulos={titulos} ahora={ahora} />
+                            </li>
+                          )}
+                        </Draggable>
+                      ))}
+                      {drop.placeholder}
+                      {porEstado[estado].length === 0 && !estadoDrop.isDraggingOver && (
+                        <li className="columna__vacia">Suelta aquí un caso</li>
+                      )}
+                    </ul>
+                  )}
+                </Droppable>
+              </section>
+            ))}
+          </div>
+        </DragDropContext>
       )}
     </section>
   )
