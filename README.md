@@ -19,6 +19,8 @@ REGISTRA-IP — Registro y verificación de autoría. Proyecto de la materia Dis
 
 **Práctica 6:** Comparador de similitud (`/obras/:folio/similares`), accesible desde el detalle de la obra. Muestra la obra original lado a lado con sus 3 coincidencias más altas (calculadas en el backend con `GET /obras/:folio/similares`), con un medidor circular y código de color: verde < 40 %, amarillo 40–70 %, rojo > 70 %. En las coincidencias rojas aparece "Reportar como plagio", que lleva a `/casos/nuevo` (formulario de la Práctica 7). Obras de prueba con similitud intencional: OBRA-2221-014 y OBRA-2221-015 (82 %).
 
+**Práctica 7:** Expedientes de casos de plagio (`/casos`). "Reportar como plagio" del comparador crea el caso (`POST /casos`) con folio `CASO-2221-###`, precargando ambas obras y el porcentaje. Tablero de 3 columnas (Reportado, En revisión, Resuelto) con arrastrar y soltar (`@hello-pangea/dnd`, también con teclado); al soltar se envía `PATCH /casos/:folio/estado`. El backend solo permite Reportado → En revisión → Resuelto y responde 400 a cualquier otra transición; la tarjeta regresa a su columna y se muestra el motivo. Cada tarjeta indica cuánto tiempo lleva en su estado actual.
+
 ### Cómo correr todo
 1. Backend (en la carpeta `registra-ip-server`): `npm install` y `npm run dev` → http://localhost:4000
 2. Frontend (esta carpeta): `npm install` y `npm run dev` → http://localhost:5173
