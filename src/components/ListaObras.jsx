@@ -36,7 +36,10 @@ function ListaObras({ autor }) {
           {obras.map((o) => (
             <li className="obra" key={o.folio}>
               <span>
-                <span className="obra__folio">{o.folio}</span> · {o.titulo}
+                <Link className="obra__folio" to={`/obras/${o.folio}`}>
+                  {o.folio}
+                </Link>{' '}
+                · {o.titulo}
               </span>
               <span className="texto-suave">
                 {o.categoria} ·{' '}

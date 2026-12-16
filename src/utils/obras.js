@@ -49,6 +49,22 @@ export async function obtenerObras() {
   return respuesta.json()
 }
 
+// GET /obras/:folio
+export async function obtenerObra(folio) {
+  const respuesta = await fetch(`${API_URL}/obras/${encodeURIComponent(folio)}`)
+  if (respuesta.status === 404) return null
+  if (!respuesta.ok) throw new Error('No se pudo obtener la obra.')
+  return respuesta.json()
+}
+
+export function formatearFecha(iso) {
+  return new Date(iso).toLocaleDateString('es-MX', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+}
+
 export function formatearTamano(bytes) {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`

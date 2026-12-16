@@ -18,8 +18,8 @@ function PasoConfirmacion({ datos, enviando, error, obraRegistrada, onConfirmar,
           Guarda este folio: es el comprobante del registro de tu obra en REGISTRA-IP.
         </p>
         <div className="wizard__botones">
-          <Link className="boton boton--secundario" to="/dashboard">
-            Ir al panel
+          <Link className="boton boton--secundario" to={`/obras/${obraRegistrada.folio}`}>
+            Ver obra y certificado
           </Link>
           <button type="button" className="boton" onClick={onOtra}>
             Registrar otra obra

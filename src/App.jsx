@@ -4,6 +4,7 @@ import RutaProtegida from './components/RutaProtegida.jsx'
 import Registro from './pages/Registro.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import RegistrarObra from './pages/RegistrarObra.jsx'
+import DetalleObra from './pages/DetalleObra.jsx'
 import './App.css'
 
 function App() {
@@ -26,6 +27,14 @@ function App() {
             element={
               <RutaProtegida>
                 <RegistrarObra />
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/obras/:folio"
+            element={
+              <RutaProtegida>
+                <DetalleObra />
               </RutaProtegida>
             }
           />

@@ -538,6 +538,33 @@ a.boton {
   color: var(--color-primario);
 }
 
+.detalle {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.detalle__migas {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.detalle__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--esp-4);
+}
+
+.detalle__encabezado h2 {
+  margin: var(--esp-1) 0 var(--esp-2);
+}
+
+.detalle__encabezado p {
+  margin: 0;
+}
+
 .wizard__botones {
   display: flex;
   justify-content: space-between;
