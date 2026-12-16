@@ -4,7 +4,7 @@ import PasoArchivo from '../components/wizard/PasoArchivo.jsx'
 import PasoMetadatos from '../components/wizard/PasoMetadatos.jsx'
 import PasoVistaPrevia from '../components/wizard/PasoVistaPrevia.jsx'
 import PasoConfirmacion from '../components/wizard/PasoConfirmacion.jsx'
-import { PASOS } from '../utils/obras.js'
+import { PASOS, pendientesDelPaso } from '../utils/obras.js'
 import { obtenerSesion } from '../utils/sesion.js'
 
 // Un solo estado en el padre conserva los datos de los 4 pasos
@@ -19,6 +19,8 @@ const estadoInicial = {
 function reducer(estado, accion) {
   switch (accion.tipo) {
     case 'SIGUIENTE':
+      // Doble candado: aunque el botón esté deshabilitado, no se avanza con un paso inválido
+      if (pendientesDelPaso(estado.paso, estado).length > 0) return estado
       return { ...estado, paso: Math.min(estado.paso + 1, PASOS.length) }
     case 'ATRAS':
       return { ...estado, paso: Math.max(estado.paso - 1, 1) }
@@ -36,6 +38,10 @@ function reducer(estado, accion) {
 function RegistrarObra() {
   const [estado, dispatch] = useReducer(reducer, estadoInicial)
   const autor = obtenerSesion()?.nombre ?? ''
+
+  // Validación por paso: se revisa solo lo que pide el paso actual
+  const pendientes = pendientesDelPaso(estado.paso, estado)
+  const pasoValido = pendientes.length === 0
 
   // URL temporal para mostrar la imagen elegida (se libera al cambiar de archivo)
   const vistaPreviaUrl = useMemo(
@@ -67,6 +73,20 @@ function RegistrarObra() {
       )}
       {estado.paso === 4 && <PasoConfirmacion datos={estado} />}
 
+      {/* Lo que falta para avanzar; aria-live lo anuncia al cambiar */}
+      <div id="requisitos-paso" className="requisitos" aria-live="polite">
+        {!pasoValido && (
+          <>
+            <strong>Para continuar:</strong>
+            <ul>
+              {pendientes.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+
       <div className="wizard__botones">
         <button
           type="button"
@@ -77,7 +97,13 @@ function RegistrarObra() {
           Atrás
         </button>
         {estado.paso < PASOS.length && (
-          <button type="button" className="boton" onClick={() => dispatch({ tipo: 'SIGUIENTE' })}>
+          <button
+            type="button"
+            className="boton"
+            onClick={() => dispatch({ tipo: 'SIGUIENTE' })}
+            disabled={!pasoValido}
+            aria-describedby={!pasoValido ? 'requisitos-paso' : undefined}
+          >
             Siguiente
           </button>
         )}

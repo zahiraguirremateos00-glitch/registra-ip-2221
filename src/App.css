@@ -448,6 +448,36 @@
   overflow-wrap: anywhere;
 }
 
+.campo__ayuda {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.campo__ok {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-exito);
+  font-weight: 600;
+}
+
+.requisitos {
+  color: var(--color-texto);
+  background: var(--color-primario-claro);
+  border-left: 4px solid var(--color-acento);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio);
+}
+
+.requisitos:empty {
+  display: none;
+}
+
+.requisitos ul {
+  margin: var(--esp-1) 0 0;
+  padding-left: var(--esp-6);
+}
+
 .wizard__botones {
   display: flex;
   justify-content: space-between;

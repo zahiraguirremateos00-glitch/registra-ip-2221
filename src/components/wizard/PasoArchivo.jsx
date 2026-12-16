@@ -13,8 +13,10 @@ function PasoArchivo({ archivo, vistaPreviaUrl, onCambiar }) {
         <input
           id="archivo"
           type="file"
+          required
           onChange={(e) => onCambiar(e.target.files[0] ?? null)}
         />
+        <p className="campo__ayuda">Tamaño máximo: 20 MB.</p>
       </div>
 
       {archivo && (
