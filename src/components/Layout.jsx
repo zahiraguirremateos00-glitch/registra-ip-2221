@@ -1,10 +1,18 @@
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { obtenerSesion } from '../utils/sesion.js'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { cerrarSesion, obtenerSesion } from '../utils/sesion.js'
 import { puede } from '../utils/roles.js'
 
 function Layout() {
   useLocation() // vuelve a leer la sesión en cada cambio de página (login / logout)
+  const navigate = useNavigate()
   const usuario = obtenerSesion()
+
+  // Práctica 9 · Heurística 3 (control y libertad): antes solo se podía cerrar sesión
+  // desde el Panel; ahora la salida está siempre visible en el encabezado.
+  const salir = () => {
+    cerrarSesion()
+    navigate('/registro', { replace: true })
+  }
 
   return (
     <div className="layout">
@@ -34,6 +42,9 @@ function Layout() {
           <div className="encabezado__usuario">
             <span>{usuario.nombre}</span>
             <span className={`rol rol--${usuario.rol.toLowerCase()}`}>{usuario.rol}</span>
+            <button type="button" className="encabezado__salir" onClick={salir}>
+              Cerrar sesión
+            </button>
           </div>
         )}
       </header>
