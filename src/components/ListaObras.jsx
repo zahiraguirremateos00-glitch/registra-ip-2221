@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { API_URL, obtenerObras } from '../utils/obras.js'
 import ErrorConexion from './ErrorConexion.jsx'
+import Cargando from './galeria/Cargando.jsx'
 
 // Obras registradas por el autor (consulta GET /obras del backend)
 function ListaObras({ autor }) {
@@ -28,7 +29,7 @@ function ListaObras({ autor }) {
       </div>
 
       {error && <ErrorConexion />}
-      {!error && obras === null && <p className="texto-suave">Cargando…</p>}
+      {!error && obras === null && <Cargando tarjetas={0} />}
       {obras?.length === 0 && (
         <p className="texto-suave">Todavía no registras obras.</p>
       )}

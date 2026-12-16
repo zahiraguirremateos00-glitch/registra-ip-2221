@@ -4,6 +4,7 @@ import { obtenerObra } from '../utils/obras.js'
 import BotonCertificado from '../components/BotonCertificado.jsx'
 import DatosObra from '../components/DatosObra.jsx'
 import ErrorConexion from '../components/ErrorConexion.jsx'
+import Cargando from '../components/galeria/Cargando.jsx'
 
 // Vista de detalle: metadatos de una obra individual
 function DetalleObra() {
@@ -22,7 +23,7 @@ function DetalleObra() {
   }, [folio])
 
   if (error) return <ErrorConexion tarjeta />
-  if (obra === undefined) return <p className="tarjeta texto-suave">Cargando…</p>
+  if (obra === undefined) return <Cargando tarjetas={1} />
   if (obra === null) {
     return (
       <section className="tarjeta">

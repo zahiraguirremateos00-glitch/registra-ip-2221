@@ -265,6 +265,31 @@
   color: var(--color-primario);
 }
 
+/* Práctica 10 (consistencia visual): los enlaces usaban el azul por defecto del
+   navegador (#0000EE), fuera de la paleta. Ahora todos usan el color primario
+   (12.01:1 sobre blanco), con subrayado para no depender solo del color.
+   :where() deja estas reglas con especificidad 0, así que los estilos propios
+   (.nav a en blanco, .boton) siempre ganan, también en enlaces ya visitados. */
+:where(a) {
+  color: var(--color-primario);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(a):visited {
+  color: var(--color-primario);
+}
+
+:where(a):hover {
+  color: var(--color-acento);
+}
+
+:where(a):focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .texto-suave {
   color: var(--color-texto-suave);
 }
