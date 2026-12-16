@@ -1,184 +1,336 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* =====================================================================
+   GUÍA DE ESTILO — REGISTRA-IP
+   Autor: Zahir Aguirre Mateos · Boleta 2026602221
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+   COLOR PRIMARIO PERSONALIZADO
+   Últimos 6 dígitos de la boleta: 602221  →  #602221
+
+   Análisis de contraste (WCAG 2.1, checador de WebAIM):
+     #602221 sobre blanco #FFFFFF  →  12.01 : 1
+     - AA texto normal (mín. 4.5:1) ........ CUMPLE
+     - AA texto grande (mín. 3:1) .......... CUMPLE
+     - AAA texto normal (mín. 7:1) ......... CUMPLE
+   Luminancia relativa de #602221 ≈ 0.037 (blanco = 1.0).
+
+   Teoría del color:
+     En HSL, #602221 = hsl(1°, 49%, 25%). Su matiz es rojo, pero con
+     luminosidad muy baja, así que es una SOMBRA de rojo (rojo + negro):
+     un vino o guinda. Como es oscuro, el contraste con un fondo claro es
+     alto, y por eso NO fue necesario ajustar el tono.
+     Precaución: el contraste viene de la luminosidad, no del matiz. Sobre
+     un fondo oscuro (#16171D) bajaría a 1.49:1 y no cumpliría; por eso el
+     sistema usa fondos claros y texto blanco sobre el primario.
+
+   Paleta derivada (todas verificadas contra blanco):
+     --color-primario-oscuro  #4A1A19  misma familia, más sombra (hover) — blanco encima 14.45:1
+     --color-primario-claro   #F9F1F0  tinte (primario + blanco) para fondos — primario encima 10.79:1
+     --color-acento           #216060  complementario (verde azulado, ~180°) — 7.22:1
+     --color-error            #B3261E  rojo de alerta — 6.54:1
+     --color-exito            #1D6B3A  verde de confirmación — 6.53:1
+     --color-texto-suave      #5C5352  gris cálido para texto secundario — 7.46:1
+   ===================================================================== */
+
+:root {
+  /* --- Color --- */
+  --color-primario: #602221;
+  --color-primario-oscuro: #4a1a19;
+  --color-primario-claro: #f9f1f0;
+  --color-acento: #216060;
+  --color-error: #b3261e;
+  --color-exito: #1d6b3a;
+  --color-texto: #1f1a1a;
+  --color-texto-suave: #5c5352;
+  --color-fondo: #ffffff;
+  --color-borde: #e4d9d8;
+
+  /* --- Tipografía --- */
+  --fuente-base: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.25rem;
+  --texto-xl: 1.75rem;
+  --altura-linea: 1.5;
+
+  /* --- Espaciados (escala de 4px) --- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-6: 1.5rem;
+  --esp-8: 2rem;
+
+  /* --- Otros --- */
+  --radio: 8px;
+  --sombra: 0 4px 12px rgba(96, 34, 33, 0.12);
+  --ancho-max: 1100px;
+
+  font-family: var(--fuente-base);
+  font-size: var(--texto-base);
+  line-height: var(--altura-linea);
+  color: var(--color-texto);
+  background: var(--color-primario-claro);
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
+/* =================== LAYOUT =================== */
+.layout {
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
 }
 
-#next-steps {
+.encabezado {
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.encabezado__contenido {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: var(--esp-4) var(--esp-6);
   display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
 
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
+.marca {
+  margin: 0;
+  font-size: var(--texto-xl);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
 
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
+.marca__sub {
+  margin: 0;
+  font-size: var(--texto-sm);
+  opacity: 0.9;
+}
 
-  @media (max-width: 1024px) {
+.nav {
+  display: flex;
+  gap: var(--esp-2);
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio);
+}
+
+.nav a:hover,
+.nav a.active {
+  background: var(--color-primario-oscuro);
+}
+
+.nav a:focus-visible,
+.boton:focus-visible,
+.campo input:focus-visible,
+.campo select:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: var(--esp-8) var(--esp-6);
+}
+
+.pie {
+  text-align: center;
+  padding: var(--esp-4);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+  border-top: 1px solid var(--color-borde);
+}
+
+/* =================== TARJETAS Y FORMULARIOS =================== */
+.tarjeta {
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: var(--esp-8);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.tarjeta--ancha {
+  max-width: none;
+  width: 100%;
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  color: var(--color-primario);
+}
+
+.formulario {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.campo {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  font: inherit;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--color-texto-suave);
+  border-radius: var(--radio);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.campo input[aria-invalid='true'],
+.campo select[aria-invalid='true'] {
+  border: 2px solid var(--color-error);
+}
+
+.campo__error {
+  color: var(--color-error);
+  font-size: var(--texto-sm);
+  margin: 0;
+}
+
+.errores {
+  color: var(--color-error);
+  background: #fdecea;
+  border-left: 4px solid var(--color-error);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio);
+}
+
+.errores:empty {
+  display: none;
+}
+
+.errores ul {
+  margin: var(--esp-1) 0 0;
+  padding-left: var(--esp-6);
+}
+
+.boton {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radio);
+  padding: var(--esp-3) var(--esp-6);
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.boton:hover {
+  background: var(--color-primario-oscuro);
+}
+
+.boton--secundario {
+  background: transparent;
+  color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+}
+
+.boton--secundario:hover {
+  background: var(--color-primario);
+  color: #fff;
+}
+
+/* =================== DASHBOARD =================== */
+.dashboard {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.dashboard__saludo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-4);
+  flex-wrap: wrap;
+}
+
+.dashboard__saludo h2 {
+  margin: 0;
+  color: var(--color-primario);
+}
+
+.texto-suave {
+  color: var(--color-texto-suave);
+}
+
+.etiqueta {
+  display: inline-block;
+  background: var(--color-acento);
+  color: #fff;
+  padding: var(--esp-1) var(--esp-3);
+  border-radius: 999px;
+  font-size: var(--texto-sm);
+}
+
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--esp-3);
+}
+
+.muestra {
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  background: var(--color-fondo);
+  font-size: var(--texto-sm);
+}
+
+.muestra__color {
+  height: 64px;
+}
+
+.muestra p {
+  margin: 0;
+  padding: var(--esp-2);
+}
+
+/* =================== RESPONSIVO (< 600px) =================== */
+@media (max-width: 599px) {
+  .encabezado__contenido {
     flex-direction: column;
+    align-items: flex-start;
+    padding: var(--esp-4);
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav a {
+    flex: 1;
     text-align: center;
   }
-}
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
+  .contenido {
+    padding: var(--esp-4);
   }
 
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
+  .tarjeta {
+    padding: var(--esp-6) var(--esp-4);
   }
 
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+  .boton {
+    width: 100%;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+  .paleta {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
