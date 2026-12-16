@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Cargando from '../components/galeria/Cargando.jsx'
 import TarjetaComparacion from '../components/similitud/TarjetaComparacion.jsx'
+import MedidorSimilitud from '../components/similitud/MedidorSimilitud.jsx'
 import { obtenerSimilares } from '../utils/obras.js'
+import { NIVELES, nivelSimilitud, UMBRAL_ALTA } from '../utils/similitud.js'
 
 // Comparador: la obra original lado a lado con cada una de sus 3 coincidencias
 function ComparadorSimilitud() {
@@ -49,12 +51,25 @@ function ComparadorSimilitud() {
           Simulación educativa: el porcentaje compara las palabras clave del título y la
           descripción, no el contenido del archivo.
         </p>
+        <ul className="leyenda" aria-label="Código de colores">
+          {Object.values(NIVELES).map((n) => (
+            <li key={n.clase} className={`leyenda__item leyenda__item--${n.clase}`}>
+              <span className="leyenda__muestra" aria-hidden="true">
+                {n.icono}
+              </span>
+              {n.etiqueta}: {n.rango}
+            </li>
+          ))}
+        </ul>
       </div>
 
       {similares.length === 0 && <p className="tarjeta">No hay otras obras con qué comparar.</p>}
 
       {similares.map((s, i) => (
-        <article className="tarjeta tarjeta--ancha comparacion" key={s.obra.folio}>
+        <article
+          className={`tarjeta tarjeta--ancha comparacion comparacion--${nivelSimilitud(s.porcentaje).clase}`}
+          key={s.obra.folio}
+        >
           <h3 className="comparacion__titulo">
             Coincidencia {i + 1} de {similares.length}
           </h3>
@@ -63,20 +78,18 @@ function ComparadorSimilitud() {
             <TarjetaComparacion obra={obra} rol="Obra original" />
 
             <div className="comparacion__resultado">
-              <p className="comparacion__porcentaje">{s.porcentaje}%</p>
-              <div
-                className="barra"
-                role="meter"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={s.porcentaje}
-                aria-label="Porcentaje de similitud"
-              >
-                <div className="barra__relleno" style={{ width: `${s.porcentaje}%` }} />
-              </div>
+              <MedidorSimilitud porcentaje={s.porcentaje} />
               <p className="texto-suave">
                 {s.palabrasComunes.length} de {s.totalPalabrasUnicas} palabras clave en común
               </p>
+              {s.porcentaje > UMBRAL_ALTA && (
+                <Link
+                  className="boton boton--peligro"
+                  to={`/casos/nuevo?obra=${obra.folio}&coincidencia=${s.obra.folio}&similitud=${s.porcentaje}`}
+                >
+                  Reportar como plagio
+                </Link>
+              )}
             </div>
 
             <TarjetaComparacion obra={s.obra} rol="Posible coincidencia" />

@@ -7,6 +7,7 @@ import RegistrarObra from './pages/RegistrarObra.jsx'
 import DetalleObra from './pages/DetalleObra.jsx'
 import Galeria from './pages/Galeria.jsx'
 import ComparadorSimilitud from './pages/ComparadorSimilitud.jsx'
+import ReportarCaso from './pages/ReportarCaso.jsx'
 import './App.css'
 
 function App() {
@@ -45,6 +46,14 @@ function App() {
             element={
               <RutaProtegida>
                 <ComparadorSimilitud />
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/casos/nuevo"
+            element={
+              <RutaProtegida>
+                <ReportarCaso />
               </RutaProtegida>
             }
           />

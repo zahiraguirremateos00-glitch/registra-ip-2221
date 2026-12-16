@@ -1066,6 +1066,143 @@ a.boton {
   border-radius: 999px;
 }
 
+/* ---- Código de colores de similitud ----
+   verde < 40%, amarillo 40-70%, rojo > 70%. El texto de la etiqueta usa un
+   tono oscuro de cada color para cumplir contraste AA sobre fondo claro. */
+:root {
+  --sim-baja: #1d6b3a;
+  --sim-baja-fondo: #e6f2ea;
+  --sim-media: #e0a800;
+  --sim-media-texto: #6b4e00;
+  --sim-media-fondo: #fdf3d6;
+  --sim-alta: #b3261e;
+  --sim-alta-fondo: #fbe7e5;
+}
+
+.comparacion--baja {
+  border-left: 6px solid var(--sim-baja);
+}
+
+.comparacion--media {
+  border-left: 6px solid var(--sim-media);
+}
+
+.comparacion--alta {
+  border-left: 6px solid var(--sim-alta);
+}
+
+.medidor {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-2);
+}
+
+.medidor__svg {
+  width: 140px;
+  height: 140px;
+}
+
+.medidor__fondo {
+  fill: none;
+  stroke: var(--color-borde);
+  stroke-width: 14;
+}
+
+.medidor__arco {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.medidor__numero {
+  font-size: 28px;
+  font-weight: 800;
+  fill: var(--color-texto);
+}
+
+.medidor__etiqueta {
+  margin: 0 !important;
+  padding: 2px var(--esp-3);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: var(--texto-sm);
+}
+
+.medidor--baja .medidor__arco {
+  stroke: var(--sim-baja);
+}
+
+.medidor--baja .medidor__etiqueta {
+  color: var(--sim-baja);
+  background: var(--sim-baja-fondo);
+}
+
+.medidor--media .medidor__arco {
+  stroke: var(--sim-media);
+}
+
+.medidor--media .medidor__etiqueta {
+  color: var(--sim-media-texto);
+  background: var(--sim-media-fondo);
+}
+
+.medidor--alta .medidor__arco {
+  stroke: var(--sim-alta);
+}
+
+.medidor--alta .medidor__etiqueta {
+  color: var(--sim-alta);
+  background: var(--sim-alta-fondo);
+}
+
+.leyenda {
+  list-style: none;
+  margin: var(--esp-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-6);
+  font-size: var(--texto-sm);
+}
+
+.leyenda__item {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.leyenda__muestra {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.leyenda__item--baja .leyenda__muestra {
+  background: var(--sim-baja);
+}
+
+.leyenda__item--media .leyenda__muestra {
+  background: var(--sim-media);
+  color: var(--color-texto);
+}
+
+.leyenda__item--alta .leyenda__muestra {
+  background: var(--sim-alta);
+}
+
+.boton--peligro {
+  background: var(--sim-alta);
+}
+
+.boton--peligro:hover {
+  background: #8c1d17;
+}
+
 .comparacion__palabras {
   display: flex;
   flex-wrap: wrap;
