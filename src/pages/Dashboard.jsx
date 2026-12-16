@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { obtenerSesion, cerrarSesion } from '../utils/sesion.js'
 import ListaObras from '../components/ListaObras.jsx'
+import CentroNotificaciones from '../components/CentroNotificaciones.jsx'
 
 // Muestras de la paleta (sirven también como evidencia para la captura)
 const PALETA = [
@@ -29,7 +30,8 @@ function Dashboard() {
             <h2 id="titulo-dashboard">¡Hola, {usuario.nombre}!</h2>
             <p>
               Bienvenido a tu panel de REGISTRA-IP.{' '}
-              <span className="etiqueta">{usuario.tipoCreador}</span>
+              <span className="etiqueta">{usuario.tipoCreador}</span>{' '}
+              <span className={`rol rol--${usuario.rol.toLowerCase()}`}>{usuario.rol}</span>
             </p>
             <p className="texto-suave">{usuario.correo}</p>
           </div>
@@ -38,6 +40,8 @@ function Dashboard() {
           </button>
         </div>
       </div>
+
+      <CentroNotificaciones />
 
       <ListaObras autor={usuario.nombre} />
 

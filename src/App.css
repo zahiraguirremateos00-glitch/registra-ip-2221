@@ -1551,6 +1551,77 @@ a.boton {
   border-radius: var(--radio);
 }
 
+/* =================== NOTIFICACIONES (Práctica 8) =================== */
+.notificaciones {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.notificaciones__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.notificaciones__encabezado h2 {
+  margin: 0;
+  color: var(--color-primario);
+}
+
+.notificaciones__actualizado {
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+.notificaciones__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.notificacion {
+  display: flex;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--color-borde);
+  border-left: 5px solid var(--color-acento);
+  border-radius: var(--radio);
+  background: var(--color-fondo);
+}
+
+.notificacion--similitud {
+  border-left-color: var(--sim-alta);
+}
+
+.notificacion__icono {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.notificacion__cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.notificacion__cuerpo p {
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+.notificacion__titulo {
+  font-weight: 700;
+  font-size: var(--texto-base) !important;
+}
+
+.notificacion__meta {
+  margin-top: var(--esp-1) !important;
+  color: var(--color-texto-suave);
+}
+
 /* =================== RESPONSIVO (< 600px) =================== */
 @media (max-width: 599px) {
   .encabezado__contenido {
