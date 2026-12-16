@@ -8,6 +8,16 @@ function DetalleObra() {
   const { folio } = useParams()
   const [obra, setObra] = useState(undefined) // undefined = cargando, null = no existe
   const [error, setError] = useState('')
+  const [generando, setGenerando] = useState(false)
+
+  const descargar = async () => {
+    setGenerando(true)
+    try {
+      await descargarCertificado(obra)
+    } finally {
+      setGenerando(false)
+    }
+  }
 
   useEffect(() => {
     let activo = true
@@ -46,8 +56,8 @@ function DetalleObra() {
           <h2 id="titulo-detalle">{obra.titulo}</h2>
           <span className="etiqueta">{obra.categoria}</span>
         </div>
-        <button type="button" className="boton" onClick={() => descargarCertificado(obra)}>
-          Descargar certificado
+        <button type="button" className="boton" onClick={descargar} disabled={generando}>
+          {generando ? 'Generando…' : 'Descargar certificado'}
         </button>
       </div>
 

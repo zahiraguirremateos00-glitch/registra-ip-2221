@@ -16,6 +16,7 @@
 // marcos y líneas, así que ninguna información depende del color.
 // =====================================================================
 import { jsPDF } from 'jspdf'
+import QRCode from 'qrcode'
 import { formatearFecha } from './obras.js'
 
 export const REGISTRADO_POR = 'Zahir Aguirre Mateos'
@@ -51,8 +52,20 @@ function etiqueta(doc, texto, x, y) {
   doc.text(texto, x, y, { charSpace: 0.8 })
 }
 
-export function generarCertificado(obra) {
-  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
+// QR con el folio. Negro sobre blanco (máximo contraste para la cámara)
+// y corrección de errores "M" para que se lea aunque la impresión no sea perfecta.
+function generarQR(folio) {
+  return QRCode.toDataURL(folio, {
+    errorCorrectionLevel: 'M',
+    margin: 1,
+    width: 300,
+    color: { dark: '#000000', light: '#FFFFFF' },
+  })
+}
+
+export async function generarCertificado(obra) {
+  const qr = await generarQR(obra.folio)
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true })
   doc.setProperties({
     title: `Certificado ${obra.folio}`,
     subject: 'Certificado de Registro de Autoría',
@@ -125,10 +138,15 @@ export function generarCertificado(obra) {
   doc.setTextColor(...SUAVE)
   doc.text('REGISTRA-IP  ·  UPIICSA IPN', CENTRO, 183, { align: 'center' })
 
+  // ---- 5. Código QR (columna derecha) ----
+  doc.addImage(qr, 'PNG', 231, 132, 38, 38, `qr-${obra.folio}`, 'FAST')
+  doc.setFontSize(8)
+  doc.text('Escanea para verificar el folio', 250, 176, { align: 'center' })
+
   return doc
 }
 
-export function descargarCertificado(obra) {
-  const doc = generarCertificado(obra)
+export async function descargarCertificado(obra) {
+  const doc = await generarCertificado(obra)
   doc.save(`certificado-${obra.folio}.pdf`)
 }
