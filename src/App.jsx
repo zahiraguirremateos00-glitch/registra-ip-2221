@@ -3,6 +3,7 @@ import Layout from './components/Layout.jsx'
 import RutaProtegida from './components/RutaProtegida.jsx'
 import Registro from './pages/Registro.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import RegistrarObra from './pages/RegistrarObra.jsx'
 import './App.css'
 
 function App() {
@@ -17,6 +18,14 @@ function App() {
             element={
               <RutaProtegida>
                 <Dashboard />
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/registrar-obra"
+            element={
+              <RutaProtegida>
+                <RegistrarObra />
               </RutaProtegida>
             }
           />

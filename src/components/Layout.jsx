@@ -12,6 +12,7 @@ function Layout() {
           <nav className="nav" aria-label="Navegación principal">
             <NavLink to="/registro">Registro</NavLink>
             <NavLink to="/dashboard">Panel</NavLink>
+            <NavLink to="/registrar-obra">Registrar obra</NavLink>
           </nav>
         </div>
       </header>
