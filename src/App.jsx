@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { obtenerSesion } from './utils/sesion.js'
 import Layout from './components/Layout.jsx'
 import RutaProtegida from './components/RutaProtegida.jsx'
 import Registro from './pages/Registro.jsx'
@@ -12,12 +13,17 @@ import Casos from './pages/Casos.jsx'
 import GestionarUsuarios from './pages/GestionarUsuarios.jsx'
 import './App.css'
 
+// Página de inicio: con sesión va al panel; sin sesión, a entrar o registrarse
+function Inicio() {
+  return <Navigate to={obtenerSesion() ? '/dashboard' : '/registro'} replace />
+}
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<Navigate to="/registro" replace />} />
+          <Route path="/" element={<Inicio />} />
           <Route path="/registro" element={<Registro />} />
           <Route
             path="/dashboard"
@@ -83,7 +89,7 @@ function App() {
               </RutaProtegida>
             }
           />
-          <Route path="*" element={<Navigate to="/registro" replace />} />
+          <Route path="*" element={<Inicio />} />
         </Route>
       </Routes>
     </BrowserRouter>

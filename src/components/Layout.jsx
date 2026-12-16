@@ -24,7 +24,7 @@ function Layout() {
           </div>
           {/* El menú muestra solo las opciones que permite el rol del usuario conectado */}
           <nav className="nav" aria-label="Navegación principal">
-            {!usuario && <NavLink to="/registro">Registro</NavLink>}
+            {!usuario && <NavLink to="/registro">Entrar</NavLink>}
             {usuario && (
               <>
                 <NavLink to="/dashboard">Panel</NavLink>
