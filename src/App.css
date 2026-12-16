@@ -578,6 +578,194 @@ a.boton {
   cursor: not-allowed;
 }
 
+/* =================== ÁREA TÁCTIL MÍNIMA (ISO 9241) ===================
+   ISO 9241-411 (dispositivos de entrada táctil) e ISO 9241-410 (criterios
+   de diseño para dispositivos de entrada), alineado con WCAG 2.5.5:
+   todo elemento interactivo mide al menos 44 x 44 px. Un dedo cubre unos
+   9-10 mm; con objetivos más chicos aumentan los toques fallidos y el
+   usuario toca el control vecino por error, sobre todo en celular.
+   ===================================================================== */
+:root {
+  --area-tactil: 44px;
+}
+
+.nav a,
+.boton,
+.campo input,
+.campo select,
+.campo textarea,
+.chip,
+.tarjeta-obra--boton {
+  min-height: var(--area-tactil);
+  min-width: var(--area-tactil);
+}
+
+.nav a,
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =================== GALERÍA (Práctica 5) =================== */
+.galeria {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.galeria__encabezado h2 {
+  margin: 0 0 var(--esp-1);
+  color: var(--color-primario);
+}
+
+.galeria__encabezado p {
+  margin: 0;
+}
+
+/* Grid responsivo: tantas columnas de mínimo 220px como quepan */
+.galeria__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--esp-4);
+}
+
+.tarjeta-obra {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-obra__miniatura {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--color-primario-claro);
+  display: grid;
+  place-items: center;
+}
+
+.tarjeta-obra__miniatura img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarjeta-obra__icono {
+  font-size: 3.5rem;
+}
+
+.tarjeta-obra__tipo {
+  position: absolute;
+  top: var(--esp-2);
+  left: var(--esp-2);
+  background: rgba(31, 26, 26, 0.85);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px var(--esp-2);
+  border-radius: 999px;
+}
+
+.tarjeta-obra__cuerpo {
+  display: grid;
+  gap: var(--esp-1);
+  padding: var(--esp-3) var(--esp-4) var(--esp-4);
+}
+
+.tarjeta-obra__titulo {
+  margin: 0;
+  font-size: var(--texto-base);
+  color: var(--color-primario);
+}
+
+.tarjeta-obra__autor {
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+.tarjeta-obra__meta {
+  margin: var(--esp-1) 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: 0.75rem;
+}
+
+/* ---- Loader (ISO 9241-110, retroalimentación) ---- */
+.cargando {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.cargando__texto {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  font-weight: 600;
+  color: var(--color-primario);
+}
+
+.cargando__spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--color-borde);
+  border-top-color: var(--color-primario);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.esqueleto {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--color-borde) 25%, var(--color-primario-claro) 50%, var(--color-borde) 75%);
+  background-size: 200% 100%;
+  animation: brillo 1.2s ease-in-out infinite;
+}
+
+.esqueleto--titulo {
+  height: 16px;
+  width: 80%;
+}
+
+.esqueleto--corto {
+  width: 40%;
+}
+
+.tarjeta-obra--esqueleto .tarjeta-obra__miniatura {
+  background: var(--color-borde);
+}
+
+@keyframes brillo {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cargando__spinner,
+  .esqueleto {
+    animation-duration: 3s;
+  }
+}
+
 /* =================== RESPONSIVO (< 600px) =================== */
 @media (max-width: 599px) {
   .encabezado__contenido {
@@ -588,6 +776,7 @@ a.boton {
 
   .nav {
     width: 100%;
+    flex-wrap: wrap;
   }
 
   .nav a {
