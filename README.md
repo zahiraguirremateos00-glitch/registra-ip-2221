@@ -21,6 +21,12 @@ REGISTRA-IP — Registro y verificación de autoría. Proyecto de la materia Dis
 
 **Práctica 7:** Expedientes de casos de plagio (`/casos`). "Reportar como plagio" del comparador crea el caso (`POST /casos`) con folio `CASO-2221-###`, precargando ambas obras y el porcentaje. Tablero de 3 columnas (Reportado, En revisión, Resuelto) con arrastrar y soltar (`@hello-pangea/dnd`, también con teclado); al soltar se envía `PATCH /casos/:folio/estado`. El backend solo permite Reportado → En revisión → Resuelto y responde 400 a cualquier otra transición; la tarjeta regresa a su columna y se muestra el motivo. Cada tarjeta indica cuánto tiempo lleva en su estado actual.
 
+**Práctica 8:** Roles, permisos y centro de notificaciones.
+- **Roles:** Creador (solo sus obras, tablero de casos en solo lectura), Moderador (además revisa y resuelve casos de cualquier creador) y Administrador (además gestiona usuarios en `/usuarios`). El rol lo regresa el backend al iniciar sesión y se guarda en `localStorage`; el menú muestra solo lo que permite el rol.
+- **Usuarios de prueba** (botones en `/registro`): Zahir Aguirre Mateos (Creador), **Zahir Aguirre Mateos (Moderador)** y Administración REGISTRA-IP (Administrador).
+- **Backend:** `PATCH /casos/:folio/estado` valida el header `x-rol` y responde **403** si no es Moderador o Administrador.
+- **Notificaciones** (`CentroNotificaciones.jsx` en el panel): se generan solas por similitud mayor a 70 % y por cambios de estado de casos de tus obras; se consultan cada 10 s (`setInterval` + `fetch` a `GET /notificaciones`), se pueden marcar como leídas y la campana muestra cuántas faltan por leer.
+
 ### Cómo correr todo
 1. Backend (en la carpeta `registra-ip-server`): `npm install` y `npm run dev` → http://localhost:4000
 2. Frontend (esta carpeta): `npm install` y `npm run dev` → http://localhost:5173
