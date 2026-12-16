@@ -1,5 +1,6 @@
 // Casos de posible plagio (Práctica 7)
 import { API_URL } from './obras.js'
+import { cabecerasSesion } from './sesion.js'
 
 export const ESTADOS = ['Reportado', 'En revisión', 'Resuelto']
 
@@ -22,7 +23,8 @@ export class ErrorApi extends Error {
 async function pedir(ruta, opciones = {}) {
   const respuesta = await fetch(`${API_URL}${ruta}`, {
     ...opciones,
-    headers: { 'Content-Type': 'application/json', ...opciones.headers },
+    // x-rol y x-correo: el backend decide con ellos si la acción está permitida (403 si no)
+    headers: { 'Content-Type': 'application/json', ...cabecerasSesion(), ...opciones.headers },
   })
   const cuerpo = await respuesta.json()
   if (!respuesta.ok) {

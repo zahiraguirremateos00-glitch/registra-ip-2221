@@ -1353,6 +1353,19 @@ a.boton {
   box-shadow: 0 12px 28px rgba(96, 34, 33, 0.3);
 }
 
+.caso--bloqueado {
+  cursor: default;
+}
+
+.solo-lectura {
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio);
+  background: var(--sim-media-fondo);
+  border-left: 4px solid var(--sim-media);
+  color: var(--sim-media-texto);
+}
+
 .aviso-ok {
   color: var(--color-exito);
   background: var(--sim-baja-fondo);

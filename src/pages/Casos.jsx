@@ -4,6 +4,8 @@ import Cargando from '../components/galeria/Cargando.jsx'
 import TarjetaCaso from '../components/casos/TarjetaCaso.jsx'
 import { cambiarEstado, ESTADOS, obtenerCasos } from '../utils/casos.js'
 import { obtenerObras } from '../utils/obras.js'
+import { obtenerSesion } from '../utils/sesion.js'
+import { puede } from '../utils/roles.js'
 
 const DESCRIPCION = {
   Reportado: 'Casos nuevos, pendientes de revisar.',
@@ -20,6 +22,11 @@ function Casos() {
   const [error, setError] = useState('')
   const [aviso, setAviso] = useState(null) // { tipo: 'ok' | 'error', texto }
   const [ahora, setAhora] = useState(() => Date.now())
+
+  // Práctica 8: solo Moderador y Administrador mueven casos; el Creador ve el tablero en solo lectura.
+  // (Esto es solo la interfaz: el backend también lo valida y responde 403.)
+  const usuario = obtenerSesion()
+  const puedeMover = puede(usuario, 'moverCasos')
 
   useEffect(() => {
     let activo = true
@@ -79,6 +86,13 @@ function Casos() {
         </p>
       </div>
 
+      {!puedeMover && (
+        <p className="solo-lectura" role="note">
+          <span aria-hidden="true">🔒</span> Modo solo lectura: tu rol es <strong>{usuario?.rol}</strong>. Solo
+          un Moderador o un Administrador puede mover casos entre columnas.
+        </p>
+      )}
+
       <div aria-live="polite">
         {aviso && (
           <p className={aviso.tipo === 'error' ? 'errores' : 'aviso-ok'}>{aviso.texto}</p>
@@ -111,13 +125,18 @@ function Casos() {
                       className={`columna__lista ${estadoDrop.isDraggingOver ? 'columna__lista--encima' : ''}`}
                     >
                       {porEstado[estado].map((caso, i) => (
-                        <Draggable key={caso.folio} draggableId={caso.folio} index={i}>
+                        <Draggable
+                          key={caso.folio}
+                          draggableId={caso.folio}
+                          index={i}
+                          isDragDisabled={!puedeMover}
+                        >
                           {(drag, estadoDrag) => (
                             <li
                               ref={drag.innerRef}
                               {...drag.draggableProps}
                               {...drag.dragHandleProps}
-                              className={`caso ${estadoDrag.isDragging ? 'caso--arrastrando' : ''}`}
+                              className={`caso ${estadoDrag.isDragging ? 'caso--arrastrando' : ''} ${puedeMover ? '' : 'caso--bloqueado'}`}
                               aria-label={`Caso ${caso.folio}, estado ${caso.estado}`}
                             >
                               <TarjetaCaso caso={caso} titulos={titulos} ahora={ahora} />
