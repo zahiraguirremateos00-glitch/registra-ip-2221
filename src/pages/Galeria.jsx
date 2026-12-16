@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Cargando from '../components/galeria/Cargando.jsx'
 import FiltrosGaleria from '../components/galeria/FiltrosGaleria.jsx'
+import ModalObra from '../components/galeria/ModalObra.jsx'
 import TarjetaObra from '../components/galeria/TarjetaObra.jsx'
 import { obtenerObras } from '../utils/obras.js'
 import { filtrarObras, ORDEN_RECIENTES } from '../utils/galeria.js'
@@ -12,6 +13,7 @@ function Galeria() {
   const [obras, setObras] = useState(null) // null = cargando
   const [error, setError] = useState('')
   const [filtros, setFiltros] = useState(FILTROS_INICIALES)
+  const [seleccionada, setSeleccionada] = useState(null) // obra abierta en el modal
 
   useEffect(() => {
     let activo = true
@@ -54,7 +56,7 @@ function Galeria() {
             <ul className="galeria__grid">
               {visibles.map((obra) => (
                 <li key={obra.folio}>
-                  <TarjetaObra obra={obra} />
+                  <TarjetaObra obra={obra} onAbrir={setSeleccionada} />
                 </li>
               ))}
             </ul>
@@ -68,6 +70,8 @@ function Galeria() {
           )}
         </>
       )}
+
+      <ModalObra obra={seleccionada} onCerrar={() => setSeleccionada(null)} />
     </section>
   )
 }

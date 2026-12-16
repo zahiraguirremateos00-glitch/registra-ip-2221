@@ -1,23 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { API_URL, formatearFecha, formatearTamano, obtenerObra } from '../utils/obras.js'
-import { descargarCertificado } from '../utils/generarCertificado.js'
+import { obtenerObra } from '../utils/obras.js'
+import BotonCertificado from '../components/BotonCertificado.jsx'
+import DatosObra from '../components/DatosObra.jsx'
 
 // Vista de detalle: metadatos de una obra individual
 function DetalleObra() {
   const { folio } = useParams()
   const [obra, setObra] = useState(undefined) // undefined = cargando, null = no existe
   const [error, setError] = useState('')
-  const [generando, setGenerando] = useState(false)
-
-  const descargar = async () => {
-    setGenerando(true)
-    try {
-      await descargarCertificado(obra)
-    } finally {
-      setGenerando(false)
-    }
-  }
 
   useEffect(() => {
     let activo = true
@@ -36,18 +27,15 @@ function DetalleObra() {
       <section className="tarjeta">
         <h2>Obra no encontrada</h2>
         <p>No existe una obra con el folio {folio}.</p>
-        <Link to="/dashboard">Volver al panel</Link>
+        <Link to="/galeria">Volver a la galería</Link>
       </section>
     )
   }
 
-  const urlArchivo = `${API_URL}${obra.archivo.url}`
-  const esImagen = obra.archivo.tipo.startsWith('image/')
-
   return (
     <section className="tarjeta tarjeta--ancha detalle" aria-labelledby="titulo-detalle">
       <p className="detalle__migas">
-        <Link to="/dashboard">Panel</Link> / {obra.folio}
+        <Link to="/galeria">Galería</Link> / {obra.folio}
       </p>
 
       <div className="detalle__encabezado">
@@ -56,29 +44,10 @@ function DetalleObra() {
           <h2 id="titulo-detalle">{obra.titulo}</h2>
           <span className="etiqueta">{obra.categoria}</span>
         </div>
-        <button type="button" className="boton" onClick={descargar} disabled={generando}>
-          {generando ? 'Generando…' : 'Descargar certificado'}
-        </button>
+        <BotonCertificado obra={obra} />
       </div>
 
-      <div className="resumen">
-        {esImagen && <img className="resumen__imagen" src={urlArchivo} alt={obra.titulo} />}
-        <dl className="resumen__datos">
-          <dt>Autor</dt>
-          <dd>{obra.autor}</dd>
-          <dt>Fecha de registro</dt>
-          <dd>{formatearFecha(obra.fechaRegistro)}</dd>
-          <dt>Descripción</dt>
-          <dd>{obra.descripcion || 'Sin descripción'}</dd>
-          <dt>Archivo</dt>
-          <dd>
-            <a href={urlArchivo} target="_blank" rel="noreferrer">
-              {obra.archivo.nombreOriginal}
-            </a>{' '}
-            ({formatearTamano(obra.archivo.tamano)})
-          </dd>
-        </dl>
-      </div>
+      <DatosObra obra={obra} />
     </section>
   )
 }

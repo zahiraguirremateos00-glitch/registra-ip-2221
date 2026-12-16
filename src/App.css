@@ -595,7 +595,7 @@ a.boton {
 .campo select,
 .campo textarea,
 .chip,
-.tarjeta-obra--boton {
+.modal__cerrar {
   min-height: var(--area-tactil);
   min-width: var(--area-tactil);
 }
@@ -699,6 +699,95 @@ a.boton {
   align-items: center;
   gap: var(--esp-2);
   font-size: 0.75rem;
+}
+
+/* ---- Tarjeta clicable (el botón del título cubre toda la tarjeta) ---- */
+.tarjeta-obra--clicable {
+  position: relative;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tarjeta-obra--clicable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(96, 34, 33, 0.18);
+}
+
+.tarjeta-obra__abrir {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tarjeta-obra__abrir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tarjeta-obra--clicable:has(.tarjeta-obra__abrir:focus-visible) {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.tarjeta-obra__abrir:focus-visible {
+  outline: none;
+}
+
+/* ---- Modal de detalle ---- */
+.modal {
+  width: min(720px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: none;
+  border-radius: var(--radio);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.modal::backdrop {
+  background: rgba(31, 26, 26, 0.6);
+}
+
+.modal__contenido {
+  display: grid;
+  gap: var(--esp-6);
+  padding: var(--esp-6);
+}
+
+.modal__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--esp-4);
+}
+
+.modal__encabezado h2 {
+  margin: var(--esp-1) 0 0;
+  color: var(--color-primario);
+}
+
+.modal__encabezado p {
+  margin: 0;
+}
+
+.modal__cerrar {
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.resumen__icono {
+  font-size: 4rem;
+  width: 160px;
+  text-align: center;
+}
+
+.resumen__audio {
+  display: block;
+  margin-top: var(--esp-2);
+  max-width: 100%;
 }
 
 /* ---- Búsqueda y filtros ---- */
