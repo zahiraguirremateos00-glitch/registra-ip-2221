@@ -36,6 +36,7 @@ function Layout() {
                 {puede(usuario, 'gestionarUsuarios') && <NavLink to="/usuarios">Gestionar usuarios</NavLink>}
               </>
             )}
+            <NavLink to="/ayuda">Ayuda</NavLink>
           </nav>
         </div>
         {usuario && (

@@ -12,6 +12,7 @@ import ReportarCaso from './pages/ReportarCaso.jsx'
 import Casos from './pages/Casos.jsx'
 import GestionarUsuarios from './pages/GestionarUsuarios.jsx'
 import GuiaEstilo from './pages/GuiaEstilo.jsx'
+import Ayuda from './pages/Ayuda.jsx'
 import './App.css'
 
 // Página de inicio: con sesión va al panel; sin sesión, a entrar o registrarse
@@ -91,6 +92,7 @@ function App() {
             }
           />
           <Route path="/guia-estilo" element={<GuiaEstilo />} />
+          <Route path="/ayuda" element={<Ayuda />} />
           <Route path="*" element={<Inicio />} />
         </Route>
       </Routes>
