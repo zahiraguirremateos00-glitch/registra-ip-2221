@@ -1422,6 +1422,15 @@ a.boton {
   color: var(--color-texto-suave);
 }
 
+.caso__siguiente {
+  margin: 0;
+  padding-top: var(--esp-2);
+  border-top: 1px solid var(--color-borde);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-acento);
+}
+
 /* =================== RESPONSIVO (< 600px) =================== */
 @media (max-width: 599px) {
   .encabezado__contenido {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { tiempoTranscurrido } from '../../utils/casos.js'
+import { SIGUIENTE_ESTADO, tiempoTranscurrido } from '../../utils/casos.js'
 import { formatearFecha } from '../../utils/obras.js'
 import { nivelSimilitud } from '../../utils/similitud.js'
 
@@ -32,6 +32,11 @@ function TarjetaCaso({ caso, titulos, ahora }) {
         <strong>{caso.estado}</strong>
       </p>
       <p className="caso__fecha">Reportado el {formatearFecha(caso.fechaReporte)}</p>
+      <p className="caso__siguiente">
+        {SIGUIENTE_ESTADO[caso.estado]
+          ? `Siguiente paso: ${SIGUIENTE_ESTADO[caso.estado]}`
+          : 'Caso cerrado'}
+      </p>
     </div>
   )
 }

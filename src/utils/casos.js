@@ -3,6 +3,13 @@ import { API_URL } from './obras.js'
 
 export const ESTADOS = ['Reportado', 'En revisión', 'Resuelto']
 
+// Solo para mostrar una pista en la tarjeta; la validación real la hace el backend (400)
+export const SIGUIENTE_ESTADO = {
+  Reportado: 'En revisión',
+  'En revisión': 'Resuelto',
+  Resuelto: null,
+}
+
 // Error con el código HTTP, para distinguir 400 / 404 / 409 en la interfaz
 export class ErrorApi extends Error {
   constructor(mensaje, status, cuerpo) {
