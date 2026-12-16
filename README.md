@@ -1,40 +1,86 @@
-# Zahir Aguirre Mateos
-**Boleta:** 2026602221
+# REGISTRA-IP
 
-## REGISTRA-IP
-REGISTRA-IP — Registro y verificación de autoría. Proyecto de la materia Diseño de Interfaces de Usuario.
+**Registro y verificación de autoría de obras creativas.**
+Proyecto final de la materia **Diseño de Interfaces de Usuario** — UPIICSA, Instituto Politécnico Nacional.
+Maestra Fátima Margarita Lechuga Blanco.
 
+| | |
+|---|---|
+| **Alumno** | Zahir Aguirre Mateos |
+| **Boleta** | 2026602221 |
+| **Aplicación publicada (frontend)** | https://registra-ip-2221.vercel.app |
+| **API publicada (backend)** | https://registra-ip-server-2221.onrender.com |
+| **Repositorio del backend** | https://github.com/zahiraguirremateos00-glitch/registra-ip-server |
+
+## ¿Qué es?
+REGISTRA-IP permite a diseñadores, fotógrafos, escritores y cineastas **registrar sus obras** y dejar constancia de su autoría:
+
+1. **Registrar una obra** en un asistente de 4 pasos (archivo, datos, vista previa y confirmación). Cada obra recibe un folio único `OBRA-2221-###`.
+2. **Descargar un certificado PDF** con el folio, el autor, la fecha y un código QR.
+3. **Explorar la galería** con búsqueda, filtro por categoría y orden por fecha.
+4. **Comparar la similitud** de una obra con las demás (verde / amarillo / rojo) y **reportar un posible plagio**.
+5. **Dar seguimiento a los casos** (`CASO-2221-###`) en un tablero Reportado → En revisión → Resuelto, con arrastrar y soltar.
+6. **Roles** (Creador, Moderador, Administrador) y **notificaciones** automáticas.
+7. Se **instala como app** en el celular (Progressive Web App), sin tiendas de aplicaciones.
+
+## Instalar la app en el celular (PWA)
+**Android (Chrome)**
+1. Abre https://registra-ip-2221.vercel.app en Chrome.
+2. Toca el menú **⋮** → **Agregar a pantalla de inicio** (o **Instalar app**).
+3. Confirma con **Instalar**. El ícono vino con "IP" aparece en tu pantalla de inicio.
+
+**iPhone (Safari)**
+1. Abre https://registra-ip-2221.vercel.app en Safari.
+2. Toca **Compartir** (cuadro con flecha) → **Agregar a pantalla de inicio**.
+3. Toca **Agregar**.
+
+La app se abre a pantalla completa, sin la barra del navegador, con el color de la marca (`#602221`).
+
+## Usuarios de prueba
+En la pantalla **Entra o regístrate** hay botones para entrar con un rol:
+
+| Usuario | Rol | Puede |
+|---|---|---|
+| Zahir Aguirre Mateos | Creador | Registrar y ver sus obras, comparar, reportar; casos en solo lectura |
+| Zahir Aguirre Mateos (Moderador) | Moderador | Además, mover casos entre estados |
+| Administración REGISTRA-IP | Administrador | Además, asignar roles en "Gestionar usuarios" |
+
+También puedes registrarte con tu nombre y correo: entras como Creador.
+
+## Tecnologías
+- **Frontend:** React 19 + Vite, React Router, jsPDF + qrcode (certificados), @hello-pangea/dnd (tablero), vite-plugin-pwa (PWA). Desplegado en **Vercel**.
+- **Backend:** Node.js + Express 5, multer (archivos), datos en JSON. Desplegado en **Render** ([registra-ip-server](https://github.com/zahiraguirremateos00-glitch/registra-ip-server)).
+
+## Correr en local
+1. Backend (carpeta `registra-ip-server`): `npm install` y `npm run dev` → http://localhost:4000
+2. Frontend (esta carpeta): `npm install` y `npm run dev` → http://localhost:5173
+3. Versión de producción con PWA: `npm run build` y `npm run preview` → http://localhost:4173
+
+Para apuntar a otro backend, crea `.env.local` con `VITE_API_URL=<url>` (ver `.env.example`).
+
+## Despliegue
+- **Frontend (Vercel):** importar este repositorio en Vercel con el nombre de proyecto `registra-ip-2221` (subdominio `registra-ip-2221.vercel.app`), preset Vite y la variable de entorno `VITE_API_URL=https://registra-ip-server-2221.onrender.com`. `vercel.json` redirige todas las rutas a `index.html` (React Router) y evita que `sw.js` quede en caché.
+- **Backend (Render):** en el repositorio del backend, `render.yaml` crea el servicio web gratuito `registra-ip-server-2221`.
+
+**Limitación del plan gratuito de Render:** el servidor se "duerme" tras unos 15 minutos sin uso (la primera petición tarda cerca de un minuto en despertarlo) y no guarda archivos de forma permanente. Al reiniciar se cargan automáticamente las obras y casos de demostración de `semilla/`; lo que se registre después se pierde en el siguiente reinicio.
+
+## Historial por práctica
 **Práctica 1:** Preparación del entorno de desarrollo (Node.js, VS Code, Git, Vite + React).
 
-**Práctica 2:** Panel base y registro de creador. Layout responsivo con paleta personalizada (color primario `#602221`, derivado de la boleta; contraste 12.01:1 sobre blanco, cumple WCAG AA y AAA), formulario de registro con validación accesible, sesión en `localStorage` y ruta protegida para `/dashboard` con React Router.
+**Práctica 2:** Panel base y registro de creador. Layout responsivo con paleta personalizada (color primario `#602221`, derivado de la boleta; contraste 12.01:1 sobre blanco, cumple WCAG AA y AAA), formulario de registro con validación accesible, sesión en `localStorage` y ruta protegida para `/dashboard`.
 
-**Práctica 3:** Wizard de registro de obra en 4 pasos (archivo, metadatos, vista previa y confirmación) con un solo `useReducer`, barra de progreso, validación por paso y envío con `fetch` + `FormData` al backend [registra-ip-server](https://github.com/zahiraguirremateos00-glitch/registra-ip-server). Cada obra recibe un folio `OBRA-2221-###`.
+**Práctica 3:** Wizard de registro de obra en 4 pasos con un solo `useReducer`, barra de progreso, validación por paso y envío con `fetch` + `FormData` al backend. Folio `OBRA-2221-###`.
 
-**Práctica 4:** Certificado descargable de registro. Vista de detalle de cada obra (`/obras/:folio`) con el botón "Descargar certificado", que genera con jsPDF un PDF A4 horizontal (`certificado-<folio>.pdf`) con título, obra, autor, fecha, folio, la leyenda "Registrado por: Zahir Aguirre Mateos" y un código QR con el folio (librería qrcode). El boceto está en [docs/boceto-certificado.png](docs/boceto-certificado.png).
+**Práctica 4:** Certificado descargable con jsPDF (A4 horizontal) con la leyenda "Registrado por: Zahir Aguirre Mateos" y un QR con el folio. Boceto en [docs/boceto-certificado.png](docs/boceto-certificado.png).
 
-**Práctica 5:** Galería de obras (`/galeria`) en CSS Grid con miniatura o ícono según el tipo de archivo, búsqueda en vivo por título o autor, filtro por categoría, orden por fecha y vista de detalle en modal con el botón de certificado. Criterios ISO 9241 aplicados y documentados en el código:
-- **ISO 9241-411/410 (área táctil):** todos los controles miden mínimo 44 × 44 px (`src/App.css`).
-- **ISO 9241-110 (retroalimentación / autodescriptividad):** loader con spinner y tarjetas esqueleto mientras cargan los datos, y contador "Mostrando X de Y obras" (`src/components/galeria/Cargando.jsx`, `src/pages/Galeria.jsx`).
-- **ISO 9241-110 (controlabilidad):** el modal se cierra con botón, Esc o clic fuera y el foco regresa a la tarjeta (`src/components/galeria/ModalObra.jsx`).
+**Práctica 5:** Galería en CSS Grid con búsqueda, filtro por categoría, orden por fecha y detalle en modal. Criterios ISO 9241: área táctil mínima de 44 × 44 px (9241-411/410), retroalimentación con loader y contador (9241-110) y controlabilidad del modal (9241-110).
 
-**Práctica 6:** Comparador de similitud (`/obras/:folio/similares`), accesible desde el detalle de la obra. Muestra la obra original lado a lado con sus 3 coincidencias más altas (calculadas en el backend con `GET /obras/:folio/similares`), con un medidor circular y código de color: verde < 40 %, amarillo 40–70 %, rojo > 70 %. En las coincidencias rojas aparece "Reportar como plagio", que lleva a `/casos/nuevo` (formulario de la Práctica 7). Obras de prueba con similitud intencional: OBRA-2221-014 y OBRA-2221-015 (82 %).
+**Práctica 6:** Comparador de similitud (índice de Jaccard sobre palabras clave, simulación educativa) con medidor circular verde / amarillo / rojo y botón "Reportar como plagio" para coincidencias mayores a 70 %.
 
-**Práctica 7:** Expedientes de casos de plagio (`/casos`). "Reportar como plagio" del comparador crea el caso (`POST /casos`) con folio `CASO-2221-###`, precargando ambas obras y el porcentaje. Tablero de 3 columnas (Reportado, En revisión, Resuelto) con arrastrar y soltar (`@hello-pangea/dnd`, también con teclado); al soltar se envía `PATCH /casos/:folio/estado`. El backend solo permite Reportado → En revisión → Resuelto y responde 400 a cualquier otra transición; la tarjeta regresa a su columna y se muestra el motivo. Cada tarjeta indica cuánto tiempo lleva en su estado actual.
+**Práctica 7:** Expedientes de casos `CASO-2221-###` con tablero de arrastrar y soltar. El backend solo permite Reportado → En revisión → Resuelto (400 en cualquier otra transición).
 
-**Práctica 8:** Roles, permisos y centro de notificaciones.
-- **Roles:** Creador (solo sus obras, tablero de casos en solo lectura), Moderador (además revisa y resuelve casos de cualquier creador) y Administrador (además gestiona usuarios en `/usuarios`). El rol lo regresa el backend al iniciar sesión y se guarda en `localStorage`; el menú muestra solo lo que permite el rol.
-- **Usuarios de prueba** (botones en `/registro`): Zahir Aguirre Mateos (Creador), **Zahir Aguirre Mateos (Moderador)** y Administración REGISTRA-IP (Administrador).
-- **Backend:** `PATCH /casos/:folio/estado` valida el header `x-rol` y responde **403** si no es Moderador o Administrador.
-- **Notificaciones** (`CentroNotificaciones.jsx` en el panel): se generan solas por similitud mayor a 70 % y por cambios de estado de casos de tus obras; se consultan cada 10 s (`setInterval` + `fetch` a `GET /notificaciones`), se pueden marcar como leídas y la campana muestra cuántas faltan por leer.
+**Práctica 8:** Roles Creador / Moderador / Administrador con menú condicional y 403 en el backend (header `x-rol`); centro de notificaciones con consulta cada 10 s, marcado de leídas y contador.
 
-**Práctica 9:** Evaluación heurística (10 heurísticas de Nielsen) y prueba de usabilidad. Correcciones aplicadas, una por commit:
-- **H5 Prevención de errores:** al arrastrar un caso, las columnas no permitidas se bloquean y se resalta el siguiente paso válido.
-- **H9 Recuperarse de errores:** mensajes de conexión en lenguaje simple con botón Reintentar (`ErrorConexion.jsx`).
-- **H3 Control y libertad:** "Cerrar sesión" siempre visible en el encabezado.
-- **H4 Consistencia:** "Entra o regístrate"; con sesión iniciada la página lo reconoce y la página de inicio lleva al panel.
-- **H8 Diseño minimalista:** la paleta salió del Panel a `/guia-estilo`.
-- **H10 Ayuda:** página `/ayuda` con preguntas frecuentes.
+**Práctica 9:** Evaluación heurística (Nielsen) y prueba de usabilidad con 2 usuarios (SUS promedio 60.0). Correcciones: H5 columnas bloqueadas al arrastrar, H9 errores comprensibles con Reintentar, H3 cerrar sesión siempre visible, H4 "Entra o regístrate", H8 paleta fuera del Panel, H10 página de Ayuda.
 
-### Cómo correr todo
-1. Backend (en la carpeta `registra-ip-server`): `npm install` y `npm run dev` → http://localhost:4000
-2. Frontend (esta carpeta): `npm install` y `npm run dev` → http://localhost:5173
+**Práctica 10:** Revisión final de accesibilidad (todo el texto de al menos 14 px, `alt` en todas las imágenes, todas las combinaciones de color cumplen WCAG AA, mínimo 5.41:1), consistencia visual (enlaces con la paleta, indicador de carga único), **Progressive Web App** (`vite-plugin-pwa`, manifest con `theme_color #602221` e íconos de 192 y 512 px, service worker con actualización automática) y despliegue en Vercel y Render.
