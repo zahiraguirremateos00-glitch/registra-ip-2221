@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { DragDropContext, Draggable, Droppable } from '@hello-pangea/dnd'
 import Cargando from '../components/galeria/Cargando.jsx'
 import TarjetaCaso from '../components/casos/TarjetaCaso.jsx'
-import { cambiarEstado, ESTADOS, obtenerCasos } from '../utils/casos.js'
+import { cambiarEstado, ESTADOS, obtenerCasos, SIGUIENTE_ESTADO } from '../utils/casos.js'
 import { obtenerObras } from '../utils/obras.js'
 import { obtenerSesion } from '../utils/sesion.js'
 import { puede } from '../utils/roles.js'
@@ -53,9 +53,18 @@ function Casos() {
     [casos],
   )
 
+  // Práctica 9 · Heurística 5 (prevención de errores): mientras se arrastra un caso,
+  // solo se puede soltar en su columna actual o en el siguiente estado válido; las demás
+  // columnas se bloquean y lo dicen. Antes se permitía soltar y después aparecía el error.
+  const [origen, setOrigen] = useState(null) // estado del caso que se está arrastrando
+  const permitido = (estado) => !origen || estado === origen || estado === SIGUIENTE_ESTADO[origen]
+
+  const alEmpezar = ({ source }) => setOrigen(source.droppableId)
+
   // Al soltar una tarjeta en otra columna: se mueve de inmediato y se envía el PATCH.
   // Si el servidor rechaza el cambio, la tarjeta regresa a su columna original.
   const alSoltar = async ({ draggableId: folio, source, destination }) => {
+    setOrigen(null)
     if (!destination || destination.droppableId === source.droppableId) return
     const nuevoEstado = destination.droppableId
     const anterior = casos.find((c) => c.folio === folio)
@@ -103,12 +112,14 @@ function Casos() {
       {!error && casos === null && <Cargando tarjetas={3} />}
 
       {casos && (
-        <DragDropContext onDragEnd={alSoltar}>
+        <DragDropContext onDragStart={alEmpezar} onDragEnd={alSoltar}>
           <div className="tablero">
             {ESTADOS.map((estado) => (
               <section
                 key={estado}
-                className={`columna columna--${claseColumna(estado)}`}
+                className={`columna columna--${claseColumna(estado)} ${
+                  origen && !permitido(estado) ? 'columna--bloqueada' : ''
+                } ${origen && estado === SIGUIENTE_ESTADO[origen] ? 'columna--destino' : ''}`}
                 aria-labelledby={`col-${claseColumna(estado)}`}
               >
                 <header className="columna__encabezado">
@@ -116,8 +127,18 @@ function Casos() {
                   <span className="columna__cuenta">{porEstado[estado].length}</span>
                 </header>
                 <p className="columna__descripcion">{DESCRIPCION[estado]}</p>
+                {origen && !permitido(estado) && (
+                  <p className="columna__aviso" aria-live="polite">
+                    <span aria-hidden="true">⛔</span> No permitido desde "{origen}"
+                  </p>
+                )}
+                {origen && estado === SIGUIENTE_ESTADO[origen] && (
+                  <p className="columna__aviso columna__aviso--ok" aria-live="polite">
+                    <span aria-hidden="true">✓</span> Suelta aquí: siguiente paso
+                  </p>
+                )}
 
-                <Droppable droppableId={estado}>
+                <Droppable droppableId={estado} isDropDisabled={!permitido(estado)}>
                   {(drop, estadoDrop) => (
                     <ul
                       ref={drop.innerRef}

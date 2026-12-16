@@ -1353,6 +1353,32 @@ a.boton {
   box-shadow: 0 12px 28px rgba(96, 34, 33, 0.3);
 }
 
+/* Práctica 9 (H5): columnas no permitidas durante el arrastre */
+.columna--bloqueada {
+  opacity: 0.55;
+  background: repeating-linear-gradient(-45deg, #fff, #fff 10px, var(--color-primario-claro) 10px, var(--color-primario-claro) 20px);
+}
+
+.columna--destino {
+  outline: 3px solid var(--sim-baja);
+  outline-offset: 2px;
+}
+
+.columna__aviso {
+  margin: 0;
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--radio);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  color: var(--sim-alta);
+  background: var(--sim-alta-fondo);
+}
+
+.columna__aviso--ok {
+  color: var(--sim-baja);
+  background: var(--sim-baja-fondo);
+}
+
 .caso--bloqueado {
   cursor: default;
 }
