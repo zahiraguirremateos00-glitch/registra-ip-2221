@@ -17,6 +17,8 @@ REGISTRA-IP — Registro y verificación de autoría. Proyecto de la materia Dis
 - **ISO 9241-110 (retroalimentación / autodescriptividad):** loader con spinner y tarjetas esqueleto mientras cargan los datos, y contador "Mostrando X de Y obras" (`src/components/galeria/Cargando.jsx`, `src/pages/Galeria.jsx`).
 - **ISO 9241-110 (controlabilidad):** el modal se cierra con botón, Esc o clic fuera y el foco regresa a la tarjeta (`src/components/galeria/ModalObra.jsx`).
 
+**Práctica 6:** Comparador de similitud (`/obras/:folio/similares`), accesible desde el detalle de la obra. Muestra la obra original lado a lado con sus 3 coincidencias más altas (calculadas en el backend con `GET /obras/:folio/similares`), con un medidor circular y código de color: verde < 40 %, amarillo 40–70 %, rojo > 70 %. En las coincidencias rojas aparece "Reportar como plagio", que lleva a `/casos/nuevo` (formulario de la Práctica 7). Obras de prueba con similitud intencional: OBRA-2221-014 y OBRA-2221-015 (82 %).
+
 ### Cómo correr todo
 1. Backend (en la carpeta `registra-ip-server`): `npm install` y `npm run dev` → http://localhost:4000
 2. Frontend (esta carpeta): `npm install` y `npm run dev` → http://localhost:5173
