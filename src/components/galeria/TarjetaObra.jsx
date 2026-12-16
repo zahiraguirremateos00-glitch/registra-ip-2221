@@ -11,7 +11,7 @@ function TarjetaObra({ obra, onAbrir }) {
     <article className="tarjeta-obra tarjeta-obra--clicable">
       <div className="tarjeta-obra__miniatura">
         {esImagen ? (
-          <img src={`${API_URL}${obra.archivo.url}`} alt="" loading="lazy" />
+          <img src={`${API_URL}${obra.archivo.url}`} alt={`Miniatura de la obra ${obra.titulo}`} loading="lazy" />
         ) : (
           <span className="tarjeta-obra__icono" aria-hidden="true">
             {tipo.icono}

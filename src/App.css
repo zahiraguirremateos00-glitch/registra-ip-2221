@@ -670,7 +670,7 @@ a.boton {
   left: var(--esp-2);
   background: rgba(31, 26, 26, 0.85);
   color: #fff;
-  font-size: 0.75rem;
+  font-size: var(--texto-sm); /* P10: mínimo 14px */
   font-weight: 600;
   padding: 2px var(--esp-2);
   border-radius: 999px;
@@ -699,7 +699,7 @@ a.boton {
   justify-content: space-between;
   align-items: center;
   gap: var(--esp-2);
-  font-size: 0.75rem;
+  font-size: var(--texto-sm); /* P10: mínimo 14px */
 }
 
 /* ---- Tarjeta clicable (el botón del título cubre toda la tarjeta) ---- */
@@ -995,7 +995,7 @@ a.boton {
 
 .comparacion__rol {
   margin: 0 !important;
-  font-size: 0.75rem;
+  font-size: var(--texto-sm); /* P10: mínimo 14px */
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1173,13 +1173,13 @@ a.boton {
 
 .leyenda__muestra {
   width: 22px;
-  height: 22px;
+  height: 26px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: #fff;
   font-weight: 800;
-  font-size: 0.75rem;
+  font-size: var(--texto-sm); /* P10: mínimo 14px */
 }
 
 .leyenda__item--baja .leyenda__muestra {
@@ -1224,7 +1224,7 @@ a.boton {
   display: inline-block;
   padding: 2px var(--esp-2);
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: var(--texto-sm); /* P10: mínimo 14px */
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1531,7 +1531,7 @@ a.boton {
   margin: 0;
   padding-top: var(--esp-2);
   border-top: 1px solid var(--color-borde);
-  font-size: 0.8rem;
+  font-size: var(--texto-sm); /* P10: mínimo 14px */
   font-weight: 600;
   color: var(--color-acento);
 }
@@ -1584,7 +1584,7 @@ a.boton {
   display: inline-block;
   padding: 2px var(--esp-3);
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: var(--texto-sm); /* P10: mínimo 14px */
   font-weight: 700;
   border: 2px solid currentColor;
 }
@@ -1722,7 +1722,9 @@ a.boton {
 
 /* Leída: se atenúa y además dice "Leída" (no depende solo del color) */
 .notificacion--leida {
-  opacity: 0.7;
+  /* P10 (accesibilidad): antes opacity 0.7 bajaba el texto secundario a 3.53:1; ahora se
+     distingue con fondo blanco, borde gris y la etiqueta "✓ Leída", sin perder contraste */
+  background: var(--color-fondo);
   border-left-color: var(--color-borde) !important;
 }
 
@@ -1747,13 +1749,13 @@ a.boton {
   position: absolute;
   top: -8px;
   right: -12px;
-  min-width: 22px;
-  height: 22px;
+  min-width: 26px;
+  height: 26px;
   padding: 0 6px;
   border-radius: 999px;
   background: var(--sim-alta);
   color: #fff;
-  font-size: 0.75rem;
+  font-size: var(--texto-sm); /* P10: mínimo 14px */
   font-weight: 800;
   display: grid;
   place-items: center;
@@ -1820,7 +1822,7 @@ a.boton {
   }
 
   .progreso__nombre {
-    font-size: 0.75rem;
+    font-size: var(--texto-sm); /* P10: mínimo 14px */
   }
 
   .filtros {

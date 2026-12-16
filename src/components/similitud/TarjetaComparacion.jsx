@@ -12,7 +12,7 @@ function TarjetaComparacion({ obra, rol }) {
       <p className="comparacion__rol">{rol}</p>
       <div className="comparacion__miniatura">
         {esImagen ? (
-          <img src={`${API_URL}${obra.archivo.url}`} alt="" />
+          <img src={`${API_URL}${obra.archivo.url}`} alt={`Imagen de la obra ${obra.titulo}`} />
         ) : (
           <span aria-hidden="true">{tipo.icono}</span>
         )}
