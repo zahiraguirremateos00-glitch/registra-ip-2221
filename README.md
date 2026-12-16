@@ -12,6 +12,11 @@ REGISTRA-IP — Registro y verificación de autoría. Proyecto de la materia Dis
 
 **Práctica 4:** Certificado descargable de registro. Vista de detalle de cada obra (`/obras/:folio`) con el botón "Descargar certificado", que genera con jsPDF un PDF A4 horizontal (`certificado-<folio>.pdf`) con título, obra, autor, fecha, folio, la leyenda "Registrado por: Zahir Aguirre Mateos" y un código QR con el folio (librería qrcode). El boceto está en [docs/boceto-certificado.png](docs/boceto-certificado.png).
 
+**Práctica 5:** Galería de obras (`/galeria`) en CSS Grid con miniatura o ícono según el tipo de archivo, búsqueda en vivo por título o autor, filtro por categoría, orden por fecha y vista de detalle en modal con el botón de certificado. Criterios ISO 9241 aplicados y documentados en el código:
+- **ISO 9241-411/410 (área táctil):** todos los controles miden mínimo 44 × 44 px (`src/App.css`).
+- **ISO 9241-110 (retroalimentación / autodescriptividad):** loader con spinner y tarjetas esqueleto mientras cargan los datos, y contador "Mostrando X de Y obras" (`src/components/galeria/Cargando.jsx`, `src/pages/Galeria.jsx`).
+- **ISO 9241-110 (controlabilidad):** el modal se cierra con botón, Esc o clic fuera y el foco regresa a la tarjeta (`src/components/galeria/ModalObra.jsx`).
+
 ### Cómo correr todo
 1. Backend (en la carpeta `registra-ip-server`): `npm install` y `npm run dev` → http://localhost:4000
 2. Frontend (esta carpeta): `npm install` y `npm run dev` → http://localhost:5173
