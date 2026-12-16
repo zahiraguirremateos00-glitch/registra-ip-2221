@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { API_URL, formatearFecha, formatearTamano, obtenerObra } from '../utils/obras.js'
+import { descargarCertificado } from '../utils/generarCertificado.js'
 
 // Vista de detalle: metadatos de una obra individual
 function DetalleObra() {
@@ -45,6 +46,9 @@ function DetalleObra() {
           <h2 id="titulo-detalle">{obra.titulo}</h2>
           <span className="etiqueta">{obra.categoria}</span>
         </div>
+        <button type="button" className="boton" onClick={() => descargarCertificado(obra)}>
+          Descargar certificado
+        </button>
       </div>
 
       <div className="resumen">

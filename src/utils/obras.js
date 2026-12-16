@@ -1,5 +1,6 @@
 // Datos compartidos del registro de obras
-export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000'
+// import.meta.env solo existe dentro de Vite; con ?. el módulo también se puede usar en Node
+export const API_URL = import.meta.env?.VITE_API_URL ?? 'http://localhost:4000'
 
 export const PREFIJO_FOLIO = 'OBRA-2221' // últimos 4 dígitos de la boleta 2026602221
 
