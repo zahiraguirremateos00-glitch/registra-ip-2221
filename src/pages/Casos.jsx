@@ -6,6 +6,7 @@ import { cambiarEstado, ESTADOS, obtenerCasos, SIGUIENTE_ESTADO } from '../utils
 import { obtenerObras } from '../utils/obras.js'
 import { obtenerSesion } from '../utils/sesion.js'
 import { puede } from '../utils/roles.js'
+import ErrorConexion from '../components/ErrorConexion.jsx'
 
 const DESCRIPCION = {
   Reportado: 'Casos nuevos, pendientes de revisar.',
@@ -36,7 +37,7 @@ function Casos() {
         setCasos(c)
         setTitulos(Object.fromEntries(obras.map((o) => [o.folio, o.titulo])))
       })
-      .catch(() => activo && setError('No se pudo conectar con el servidor (puerto 4000).'))
+      .catch(() => activo && setError('No pudimos cargar la información. Revisa tu conexión a internet y vuelve a intentarlo en unos segundos.'))
     return () => {
       activo = false
     }
@@ -108,7 +109,7 @@ function Casos() {
         )}
       </div>
 
-      {error && <p className="errores">{error}</p>}
+      {error && <ErrorConexion />}
       {!error && casos === null && <Cargando tarjetas={3} />}
 
       {casos && (

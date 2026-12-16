@@ -7,6 +7,7 @@ import { obtenerObras } from '../utils/obras.js'
 import { filtrarObras, ORDEN_RECIENTES } from '../utils/galeria.js'
 import { obtenerSesion } from '../utils/sesion.js'
 import { puede } from '../utils/roles.js'
+import ErrorConexion from '../components/ErrorConexion.jsx'
 
 const FILTROS_INICIALES = { texto: '', categoria: '', orden: ORDEN_RECIENTES }
 
@@ -25,7 +26,7 @@ function Galeria() {
     let activo = true
     obtenerObras()
       .then((datos) => activo && setObras(verTodas ? datos : datos.filter((o) => o.autor === usuario?.nombre)))
-      .catch(() => activo && setError('No se pudo conectar con el servidor (puerto 4000).'))
+      .catch(() => activo && setError('No pudimos cargar la información. Revisa tu conexión a internet y vuelve a intentarlo en unos segundos.'))
     return () => {
       activo = false
     }
@@ -51,7 +52,7 @@ function Galeria() {
 
       <FiltrosGaleria filtros={filtros} onCambiar={cambiar} onLimpiar={limpiar} hayFiltros={hayFiltros} />
 
-      {error && <p className="errores">{error}</p>}
+      {error && <ErrorConexion />}
       {!error && obras === null && <Cargando />}
 
       {obras && (

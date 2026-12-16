@@ -5,6 +5,7 @@ import TarjetaComparacion from '../components/similitud/TarjetaComparacion.jsx'
 import MedidorSimilitud from '../components/similitud/MedidorSimilitud.jsx'
 import { obtenerSimilares } from '../utils/obras.js'
 import { NIVELES, nivelSimilitud, UMBRAL_ALTA } from '../utils/similitud.js'
+import ErrorConexion from '../components/ErrorConexion.jsx'
 
 // Comparador: la obra original lado a lado con cada una de sus 3 coincidencias
 function ComparadorSimilitud() {
@@ -16,13 +17,13 @@ function ComparadorSimilitud() {
     let activo = true
     obtenerSimilares(folio)
       .then((d) => activo && setDatos(d))
-      .catch(() => activo && setError('No se pudo conectar con el servidor (puerto 4000).'))
+      .catch(() => activo && setError('No pudimos cargar la información. Revisa tu conexión a internet y vuelve a intentarlo en unos segundos.'))
     return () => {
       activo = false
     }
   }, [folio])
 
-  if (error) return <p className="tarjeta errores">{error}</p>
+  if (error) return <ErrorConexion tarjeta />
   if (datos === undefined) return <Cargando tarjetas={2} />
   if (datos === null) {
     return (

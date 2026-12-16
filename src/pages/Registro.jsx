@@ -47,7 +47,7 @@ function Registro() {
       guardarSesion(usuario) // clave registraIpUsuario: { nombre, correo, tipoCreador, rol }
       navigate('/dashboard')
     } catch {
-      setErrores({ servidor: 'No se pudo iniciar sesión: revisa que el servidor esté corriendo (puerto 4000).' })
+      setErrores({ servidor: 'No pudimos iniciar tu sesión. Revisa tu conexión a internet y vuelve a intentarlo.' })
     } finally {
       setEnviando(false)
     }

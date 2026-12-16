@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { API_URL, obtenerObras } from '../utils/obras.js'
+import ErrorConexion from './ErrorConexion.jsx'
 
 // Obras registradas por el autor (consulta GET /obras del backend)
 function ListaObras({ autor }) {
@@ -11,7 +12,7 @@ function ListaObras({ autor }) {
     let activo = true
     obtenerObras()
       .then((todas) => activo && setObras(todas.filter((o) => o.autor === autor)))
-      .catch(() => activo && setError('No se pudo conectar con el servidor (puerto 4000).'))
+      .catch(() => activo && setError('No pudimos cargar la información. Revisa tu conexión a internet y vuelve a intentarlo en unos segundos.'))
     return () => {
       activo = false
     }
@@ -26,7 +27,7 @@ function ListaObras({ autor }) {
         </Link>
       </div>
 
-      {error && <p className="errores">{error}</p>}
+      {error && <ErrorConexion />}
       {!error && obras === null && <p className="texto-suave">Cargando…</p>}
       {obras?.length === 0 && (
         <p className="texto-suave">Todavía no registras obras.</p>

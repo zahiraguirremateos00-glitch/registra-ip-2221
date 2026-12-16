@@ -1353,6 +1353,26 @@ a.boton {
   box-shadow: 0 12px 28px rgba(96, 34, 33, 0.3);
 }
 
+/* Práctica 9 (H9): mensaje de error comprensible con opción de reintentar */
+.error-conexion {
+  display: grid;
+  gap: var(--esp-2);
+  justify-items: start;
+  padding: var(--esp-4) var(--esp-6);
+  border-radius: var(--radio);
+  border-left: 5px solid var(--sim-alta);
+  background: var(--sim-alta-fondo);
+}
+
+.error-conexion p {
+  margin: 0;
+}
+
+.error-conexion__titulo {
+  font-weight: 800;
+  color: var(--sim-alta);
+}
+
 /* Práctica 9 (H5): columnas no permitidas durante el arrastre */
 .columna--bloqueada {
   opacity: 0.55;

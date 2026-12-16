@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { obtenerObra } from '../utils/obras.js'
 import BotonCertificado from '../components/BotonCertificado.jsx'
 import DatosObra from '../components/DatosObra.jsx'
+import ErrorConexion from '../components/ErrorConexion.jsx'
 
 // Vista de detalle: metadatos de una obra individual
 function DetalleObra() {
@@ -14,13 +15,13 @@ function DetalleObra() {
     let activo = true
     obtenerObra(folio)
       .then((o) => activo && setObra(o))
-      .catch(() => activo && setError('No se pudo conectar con el servidor (puerto 4000).'))
+      .catch(() => activo && setError('No pudimos cargar la información. Revisa tu conexión a internet y vuelve a intentarlo en unos segundos.'))
     return () => {
       activo = false
     }
   }, [folio])
 
-  if (error) return <p className="tarjeta errores">{error}</p>
+  if (error) return <ErrorConexion tarjeta />
   if (obra === undefined) return <p className="tarjeta texto-suave">Cargando…</p>
   if (obra === null) {
     return (

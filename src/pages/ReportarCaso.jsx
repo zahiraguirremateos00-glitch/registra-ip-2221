@@ -22,7 +22,7 @@ function ReportarCaso() {
     let activo = true
     Promise.all([obtenerObra(folioOriginal), obtenerObra(folioSospechosa)])
       .then(([a, b]) => activo && setObras({ original: a, sospechosa: b }))
-      .catch(() => activo && setError({ mensaje: 'No se pudo conectar con el servidor (puerto 4000).' }))
+      .catch(() => activo && setError({ mensaje: 'No pudimos cargar los datos de las obras. Revisa tu conexión a internet y recarga la página.' }))
     return () => {
       activo = false
     }

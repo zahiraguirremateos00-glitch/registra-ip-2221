@@ -69,7 +69,7 @@ function RegistrarObra() {
     } catch (err) {
       const mensaje =
         err instanceof TypeError
-          ? 'No hay conexión con el servidor. Revisa que registra-ip-server esté corriendo en el puerto 4000.'
+          ? 'No pudimos enviar tu obra. Revisa tu conexión a internet y vuelve a presionar "Confirmar registro": tus datos siguen guardados.'
           : err.message
       dispatch({ tipo: 'ERROR', mensaje })
     }

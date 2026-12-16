@@ -7,6 +7,7 @@ import {
   obtenerNotificaciones,
 } from '../utils/notificaciones.js'
 import { tiempoTranscurrido } from '../utils/casos.js'
+import ErrorConexion from './ErrorConexion.jsx'
 
 const ICONO = { similitud: '⚠', caso: '📁' }
 
@@ -25,7 +26,7 @@ function CentroNotificaciones() {
         setError('')
         setActualizado(new Date())
       })
-      .catch(() => setError('No se pudo conectar con el servidor (puerto 4000).'))
+      .catch(() => setError('No pudimos cargar la información. Revisa tu conexión a internet y vuelve a intentarlo en unos segundos.'))
   }, [])
 
   useEffect(() => {
@@ -83,7 +84,7 @@ function CentroNotificaciones() {
         {actualizado && ` · última consulta ${actualizado.toLocaleTimeString('es-MX')}`}
       </p>
 
-      {error && <p className="errores">{error}</p>}
+      {error && <ErrorConexion mensaje={error} onReintentar={cargar} />}
       {notificaciones?.length === 0 && <p className="texto-suave">No tienes notificaciones.</p>}
 
       {notificaciones?.length > 0 && (
