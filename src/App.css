@@ -701,6 +701,87 @@ a.boton {
   font-size: 0.75rem;
 }
 
+/* ---- Búsqueda y filtros ---- */
+.filtros {
+  display: grid;
+  gap: var(--esp-4);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: var(--esp-4) var(--esp-6);
+}
+
+.filtros__fila {
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 260px);
+  gap: var(--esp-4);
+}
+
+.filtros__categorias {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.filtros__categorias legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: var(--esp-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.chip {
+  font: inherit;
+  cursor: pointer;
+  padding: var(--esp-2) var(--esp-4);
+  border-radius: 999px;
+  border: 2px solid var(--color-primario);
+  background: var(--color-fondo);
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+.chip:hover {
+  background: var(--color-primario-claro);
+}
+
+/* Seleccionado: además del color cambia el relleno y aparece un ✓ (no depende solo del color) */
+.chip[aria-pressed='true'] {
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.chip[aria-pressed='true']::before {
+  content: '✓ ';
+}
+
+.chip:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.filtros__limpiar {
+  justify-self: start;
+}
+
+.galeria__conteo {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+.galeria__vacia {
+  text-align: center;
+  padding: var(--esp-8);
+  background: var(--color-fondo);
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio);
+}
+
 /* ---- Loader (ISO 9241-110, retroalimentación) ---- */
 .cargando {
   display: grid;
@@ -802,6 +883,14 @@ a.boton {
 
   .progreso__nombre {
     font-size: 0.75rem;
+  }
+
+  .filtros {
+    padding: var(--esp-4);
+  }
+
+  .filtros__fila {
+    grid-template-columns: 1fr;
   }
 
   .archivo-elegido,
