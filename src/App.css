@@ -1597,6 +1597,54 @@ a.boton {
   border-left-color: var(--sim-alta);
 }
 
+.notificacion {
+  align-items: center;
+}
+
+.notificacion--nueva {
+  background: var(--color-primario-claro);
+}
+
+/* Leída: se atenúa y además dice "Leída" (no depende solo del color) */
+.notificacion--leida {
+  opacity: 0.7;
+  border-left-color: var(--color-borde) !important;
+}
+
+.notificacion__punto {
+  color: var(--sim-alta);
+}
+
+.notificacion__estado {
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  color: var(--color-exito);
+  white-space: nowrap;
+}
+
+.campana {
+  position: relative;
+  display: inline-block;
+  margin-right: var(--esp-2);
+}
+
+.campana__contador {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sim-alta);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+}
+
 .notificacion__icono {
   font-size: 1.5rem;
   line-height: 1;
@@ -1674,6 +1722,10 @@ a.boton {
 
   .tablero {
     grid-template-columns: 1fr;
+  }
+
+  .notificacion {
+    flex-wrap: wrap;
   }
 
   .archivo-elegido,

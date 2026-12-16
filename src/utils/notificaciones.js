@@ -16,3 +16,8 @@ async function pedir(ruta, opciones = {}) {
 
 // GET /notificaciones: las del usuario conectado (el backend lo identifica por x-correo)
 export const obtenerNotificaciones = () => pedir('/notificaciones')
+
+export const marcarLeida = (id) =>
+  pedir(`/notificaciones/${encodeURIComponent(id)}/leida`, { method: 'PATCH' })
+
+export const marcarTodasLeidas = () => pedir('/notificaciones/leidas', { method: 'PATCH' })
